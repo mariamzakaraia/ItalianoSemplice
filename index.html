@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ItalianoSemplice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@600;700&family=Fraunces:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* Plan: baby-blue page, white cards in butter-yellow frames; Italian green/red accents. Views: home + 5 sections */
+:root{--bg:#dcefff;--bg2:#eaf6ff;--card:#ffffff;--ink:#1d2a36;--mute:#5d6b78;--line:#d6e4ef;--butter:#f6dc7c;--butter-s:#fff7d6;--green:#1f7a4d;--green-s:#e3f4ea;--red:#c0392b;--red-s:#fde6e2;--r:14px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Georgian",system-ui,sans-serif}
+h1,h2,h3{font-family:"Noto Serif Georgian",serif;line-height:1.25;margin:0}
+.it{font-family:Fraunces,Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:3px solid var(--butter);border-radius:var(--r)}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== HOME ===== -->
+<style>
+.hero{text-align:center;padding:34px 0 18px}
+.title{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.title h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:30px;letter-spacing:.2px}
+.title h1 b{color:var(--green);font-weight:600}.title h1 span{color:var(--red)}
+.flags{display:inline-flex;gap:8px}
+.flags svg{width:40px;height:27px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.sub{color:var(--mute);margin:8px 0 2px}
+.author{font-size:15px;margin-top:6px}.author b{font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:20px}
+.tile-h{display:flex;align-items:center;gap:12px;padding:18px 16px;text-align:left;border:3px solid var(--butter);background:var(--card);border-radius:var(--r);min-height:92px;transition:transform .12s,box-shadow .12s}
+.tile-h:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,80,120,.12)}
+.tile-h .ic{font-size:30px;flex:0 0 auto}
+.tile-h h3{font-size:18px}.tile-h small{display:block;color:var(--mute);font-size:13px;font-family:"Noto Sans Georgian",sans-serif}
+.tile-h.wide{grid-column:1/-1}
+.tile-h .arr{margin-left:auto;font-size:20px;color:var(--mute);transition:transform .2s}
+.tile-h[aria-expanded=true]{background:var(--butter-s)}.tile-h[aria-expanded=true] .arr{transform:rotate(180deg)}
+.subcats{grid-column:1/-1;display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:12px;background:var(--bg2);border-radius:var(--r);border:2px dashed var(--butter)}
+.subcats.open{display:grid}
+.subcats button{display:flex;align-items:center;gap:8px;padding:11px 12px;border:2px solid var(--butter);background:#fff;border-radius:10px;text-align:left;font-size:15px}
+.subcats button:hover{background:var(--butter-s)}
+.subcats button span{font-size:20px}
+.foot{text-align:center;color:var(--mute);font-size:13px;padding:6px 0 30px}
+@media (max-width:420px){.title h1{font-size:26px}.tile-h{padding:14px 12px;min-height:84px}.tile-h h3{font-size:16px}}
+</style>
+<section id="home" class="view">
+  <div class="wrap">
+    <div class="hero">
+      <div class="title">
+        <h1><b>Italiano</b><span>Semplice</span></h1>
+        <div class="flags" aria-label="იტალიისა და საქართველოს დროშები">
+          <svg viewBox="0 0 30 20" aria-label="იტალიის დროშა"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>
+          <svg viewBox="0 0 30 20" aria-label="საქართველოს დროშა"><rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#e8112d"/><rect y="8" width="30" height="4" fill="#e8112d"/><g fill="#e8112d"><path d="M5.9 2.2h1.2v1.2h1.2v1.2H7.1v1.2H5.9V4.6H4.7V3.4h1.2z"/><path d="M22.9 2.2h1.2v1.2h1.2v1.2h-1.2v1.2h-1.2V4.6h-1.2V3.4h1.2z"/><path d="M5.9 14.2h1.2v1.2h1.2v1.2H7.1v1.2H5.9v-1.2H4.7v-1.2h1.2z"/><path d="M22.9 14.2h1.2v1.2h1.2v1.2h-1.2v1.2h-1.2v-1.2h-1.2v-1.2h1.2z"/></g></svg>
+        </div>
+      </div>
+      <p class="sub">იტალიური ენა მარტივად — ქართველებისთვის</p>
+      <div class="author">შემქმნელი: <b>მარიამ ზაქარაია</b></div>
+    </div>
+    <style>
+    .wod{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:14px;background:linear-gradient(135deg,#fff,var(--butter-s))}
+    .wod .em{font-size:52px;line-height:1;animation:bob 2.4s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
+    .wod small{color:var(--mute);font-size:13px}.wod .w{font-size:24px;font-weight:600}
+    .wod .ib{margin-left:auto}
+    </style>
+    <div class="card wod" id="wod"></div>
+
+    <div class="tiles">
+      <button class="tile-h wide" id="lexTile" aria-expanded="false"><span class="ic">📖</span><div><h3>ლექსიკონი</h3><small>იტალიურ-ქართული · თემების მიხედვით</small></div><span class="arr">▾</span></button>
+      <div class="subcats" id="subcats"></div>
+      <button class="tile-h wide" data-go="frasi"><span class="ic">💬</span><div><h3>სასარგებლო ფრაზები</h3><small>150 ხშირად გამოსაყენებელი ფრაზა სიტუაციების მიხედვით</small></div></button>
+      <button class="tile-h" data-go="verbi"><span class="ic">⏳</span><div><h3>ზმნები დროებში</h3><small>აწმყო · წარსული · მომავალი</small></div></button>
+      <button class="tile-h" data-go="alfabeto"><span class="ic">🔤</span><div><h3>ანბანი</h3><small>იტალიური ანბანი</small></div></button>
+      <button class="tile-h" data-go="giochi"><span class="ic">🎮</span><div><h3>თამაშები</h3><small>სურათები, დაკავშირება, ბარათები</small></div></button>
+      <button class="tile-h" data-go="grammatica"><span class="ic">✍️</span><div><h3>გრამატიკა</h3><small>წესები და ცხრილები</small></div></button>
+      <button class="tile-h" data-go="test"><span class="ic">📝</span><div><h3>ტესტები</h3><small>შეამოწმე ცოდნა</small></div></button>
+      <button class="tile-h" data-go="progresso"><span class="ic">📈</span><div><h3>პროგრესი</h3><small>შენი შედეგები</small></div></button>
+      <button class="tile-h wide" data-go="preferiti"><span class="ic">⭐</span><div><h3>ჩემი რჩეული</h3><small id="favCountHome">შენ მიერ შენახული სიტყვები და ზმნები</small></div></button>
+    </div>
+    <div class="foot">© ItalianoSemplice · მარიამ ზაქარაია</div>
+  </div>
+</section>
+
+<!-- ===== INNER TOP BAR ===== -->
+<style>
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--butter)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.back{border:2px solid var(--butter);background:#fff;border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px}
+.mini{margin-left:auto;font-family:Fraunces,serif;font-weight:600;display:flex;align-items:center;gap:6px}
+.mini b{color:var(--green);font-weight:600}.mini span{color:var(--red)}
+.mini svg{width:22px;height:15px;border-radius:2px}
+main{padding:18px 0 60px}
+.lead{color:var(--mute);margin:6px 0 16px}
+.pg h2{font-size:24px}
+</style>
+<div class="topbar" id="topbar" hidden><div class="wrap">
+  <button class="back" id="backBtn">← მთავარი</button>
+  <div class="mini"><b>Italiano</b><span>Semplice</span>
+    <svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>
+    <svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#e8112d"/><rect y="8" width="30" height="4" fill="#e8112d"/></svg>
+  </div>
+</div></div>
+
+<main class="wrap pg" id="main">
+
+<!-- ===== DICTIONARY ===== -->
+<style>
+.search input{width:100%;padding:12px 14px;border:3px solid var(--butter);border-radius:12px;background:#fff;color:var(--ink);font:inherit;margin-bottom:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.chip{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:2px solid var(--butter);background:#fff;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.count{color:var(--mute);font-size:14px;margin:4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.word{padding:10px 12px;display:flex;align-items:center;gap:8px;border-width:2px}
+.word .t{flex:1;min-width:0}
+.word .i{font-size:18px;font-weight:600}
+.word .k{color:var(--mute)}
+.g{font-size:11px;padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:middle;font-family:"Noto Sans Georgian",sans-serif}
+.g.m{background:var(--green-s);color:var(--green)}.g.f{background:var(--red-s);color:var(--red)}
+.ib{border:0;background:none;font-size:18px;padding:6px;border-radius:8px;line-height:1}
+.ib:hover{background:var(--bg2)}
+.fav.on{color:#d9a400}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+</style>
+<section id="dizionario" class="view">
+  <h2 id="dictTitle">ლექსიკონი</h2>
+  <p class="lead">🔊 — წარმოთქმა იტალიურად · ☆ — რჩეულებში დამატება</p>
+  <div class="search"><input id="q" type="search" placeholder="ძებნა: casa / სახლი…" autocomplete="off"></div>
+  <div class="chips" id="catChips"></div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="words"></div>
+</section>
+
+<!-- ===== GAMES & TESTS shared ===== -->
+<style>
+.subtabs{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.subtabs button{padding:9px 14px;border-radius:10px;border:2px solid var(--butter);background:#fff;font-weight:600}
+.subtabs button.on{background:var(--butter);}
+.game{padding:16px}
+.gbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.gbar select{padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;max-width:100%}
+.stat{margin-left:auto;color:var(--mute);font-size:14px}
+.btn{padding:10px 16px;border-radius:10px;border:0;background:var(--green);color:#fff;font-weight:600}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--butter)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:8px}
+.tile{width:100%;padding:12px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);text-align:center;min-height:50px;transition:.15s}
+.tile.sel{border-color:#d9a400;background:var(--butter-s)}
+.tile.ok{border-color:var(--green);background:var(--green-s);color:var(--green)}
+.col .tile.ok{opacity:.55;pointer-events:none}
+.tile.bad{border-color:var(--red);background:var(--red-s);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.sent{font-size:22px;margin:6px 0 4px}
+.blank{display:inline-block;min-width:70px;border-bottom:2px dashed #d9a400;text-align:center;color:var(--green)}
+.hint{color:var(--mute);margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.fb{min-height:26px;margin-top:12px;font-weight:600}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;background:var(--green);transition:width .3s}
+.qword{font-size:30px;text-align:center;margin:10px 0 18px}
+.done{text-align:center;padding:20px 0}
+.done .big{font-size:44px;font-family:Fraunces,serif;color:var(--green)}
+.flash{perspective:900px;margin:6px auto 16px;max-width:380px}
+.flash .in{position:relative;height:190px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .side{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--butter);border-radius:16px;background:#fff;backface-visibility:hidden;font-size:28px;padding:12px;text-align:center}
+.flash .bk{transform:rotateY(180deg);background:var(--butter-s)}
+.flash small{font-size:13px;color:var(--mute);margin-top:8px;font-family:"Noto Sans Georgian",sans-serif}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+</style>
+<section id="giochi" class="view">
+  <h2>თამაშები</h2>
+  <p class="lead">ისწავლე თამაშით — თითოეული სწორი პასუხი პროგრესში აისახება.</p>
+  <div class="subtabs" id="gameTabs">
+    <button data-g="pics" class="on">🖼️ გამოიცანი სურათი</button>
+    <button data-g="match">🔗 დაკავშირება</button>
+    <button data-g="fill">✏️ სიტყვის ჩასმა</button>
+    <button data-g="cards">🃏 ბარათები</button>
+  </div>
+  <div class="card game" id="gameBox"></div>
+</section>
+
+<section id="test" class="view">
+  <h2>ტესტები</h2>
+  <p class="lead">აირჩიე ტესტი. საუკეთესო შედეგი ინახება „პროგრესის“ გვერდზე.</p>
+  <div class="subtabs" id="testTabs">
+    <button data-t="vocab" class="on">📚 ლექსიკის ტესტი</button>
+    <button data-t="verbs">⏳ ზმნები დროებში</button>
+    <button data-t="phr">💬 ფრაზები</button>
+    <button data-t="exam">🎓 საერთო გამოცდა</button>
+  </div>
+  <div class="card game" id="testBox"></div>
+</section>
+
+<!-- ===== GRAMMAR ===== -->
+<style>
+details.gr{margin-bottom:10px}
+details.gr summary{padding:14px 16px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-family:"Noto Serif Georgian",serif}
+details.gr summary::-webkit-details-marker{display:none}
+details.gr summary::after{content:"＋";color:var(--mute)}details.gr[open] summary::after{content:"－"}
+details.gr .body{padding:0 16px 16px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--mute);font-weight:600}
+.tbl td.it,.tbl .it{font-weight:600}
+.scroll{overflow-x:auto}
+.note{background:var(--green-s);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.note.r{background:var(--red-s)}
+.end{color:var(--red);font-weight:700}
+.prep th,.prep td{text-align:center}.prep td:first-child{text-align:left}.prep td{font-family:Fraunces,serif;font-weight:600}
+.flow{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.flow .q{padding:8px 10px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.flow .a{padding-left:16px;color:var(--mute)}.flow b.it{color:var(--green)}
+.two{columns:2;column-gap:16px;font-size:15px}
+.two div{break-inside:avoid;padding:3px 0;border-bottom:1px dashed var(--line)}
+.gh{margin:20px 0 10px;font-size:19px}
+</style>
+<section id="grammatica" class="view">
+  <h2>გრამატიკა</h2>
+  <p class="lead">მოკლე წესები მაგალითებით და სასარგებლო ცხრილები.</p>
+
+  <details class="card gr" open><summary>1. წარმოთქმა და კითხვა</summary><div class="body">
+    <p>იტალიური თითქმის ისე იკითხება, როგორც იწერება. ყურადღება მიაქციე ამ ასოთშეთანხმებებს:</p>
+    <div class="scroll"><table class="tbl"><tr><th>წერია</th><th>იკითხება</th><th>მაგალითი</th></tr>
+      <tr><td class="it">ce, ci</td><td>ჩე, ჩი</td><td class="it">cena (ჩენა), ciao (ჩაო)</td></tr>
+      <tr><td class="it">che, chi</td><td>კე, კი</td><td class="it">che (კე), chiave (კიავე)</td></tr>
+      <tr><td class="it">ge, gi</td><td>ჯე, ჯი</td><td class="it">gelato (ჯელატო), giorno (ჯორნო)</td></tr>
+      <tr><td class="it">ghe, ghi</td><td>გე, გი</td><td class="it">spaghetti (სპაგეტი)</td></tr>
+      <tr><td class="it">sce, sci</td><td>შე, ში</td><td class="it">pesce (პეშე)</td></tr>
+      <tr><td class="it">gn</td><td>რბილი ნ’ („ნიო“)</td><td class="it">bagno (ბანიო)</td></tr>
+      <tr><td class="it">gli</td><td>რბილი ლ’ („ლი“)</td><td class="it">figlio (ფილიო)</td></tr>
+      <tr><td class="it">z, zz</td><td>ც ან ძ</td><td class="it">pizza (პიცა), zero (ძერო)</td></tr>
+      <tr><td class="it">h</td><td>არ იკითხება</td><td class="it">ho (ო), hotel (ოტელ)</td></tr>
+    </table></div>
+    <div class="note">ორმაგი თანხმოვანი გრძლად წარმოითქმის: <span class="it">nonno</span> „ბაბუა“ ≠ <span class="it">nono</span> „მეცხრე“.</div>
+  </div></details>
+
+  <details class="card gr"><summary>2. არტიკლები (il, lo, la…)</summary><div class="body">
+    <p>ქართულში არტიკლი არ არის, იტალიურში კი თითქმის ყველა არსებით სახელს წინ უძღვის. ფორმა დამოკიდებულია <b>სქესზე</b>, <b>რიცხვზე</b> და სიტყვის <b>პირველ ბგერაზე</b>.</p>
+    <div class="scroll"><table class="tbl"><tr><th>როდის</th><th>მხოლ. მამრ.</th><th>მრავლ. მამრ.</th><th>მხოლ. მდედრ.</th><th>მრავლ. მდედრ.</th></tr>
+      <tr><td>ჩვეულებრივი თანხმოვანი</td><td class="it">il libro</td><td class="it">i libri</td><td class="it">la casa</td><td class="it">le case</td></tr>
+      <tr><td>ხმოვანი</td><td class="it">l'amico</td><td class="it">gli amici</td><td class="it">l'acqua</td><td class="it">le acque</td></tr>
+      <tr><td>s+თანხმ., z, gn, ps, y</td><td class="it">lo studente</td><td class="it">gli studenti</td><td class="it">la scuola</td><td class="it">le scuole</td></tr>
+    </table></div>
+    <p><b>განუსაზღვრელი</b>: <span class="it">un libro, uno studente, una casa, un'amica</span>.</p>
+  </div></details>
+
+  <details class="card gr"><summary>3. სქესი და მრავლობითი რიცხვი</summary><div class="body">
+    <div class="scroll"><table class="tbl"><tr><th>მხოლობითი</th><th>მრავლობითი</th><th>მაგალითი</th></tr>
+      <tr><td>-<span class="end">o</span> (მამრ.)</td><td>-<span class="end">i</span></td><td class="it">il libro → i libri</td></tr>
+      <tr><td>-<span class="end">a</span> (მდედრ.)</td><td>-<span class="end">e</span></td><td class="it">la casa → le case</td></tr>
+      <tr><td>-<span class="end">e</span> (ორივე)</td><td>-<span class="end">i</span></td><td class="it">il fiore → i fiori, la notte → le notti</td></tr>
+      <tr><td>მახვილიანი / უცხო სიტყვა</td><td>არ იცვლება</td><td class="it">il caffè → i caffè, il film → i film</td></tr>
+    </table></div>
+    <div class="note r">გამონაკლისები: <span class="it">l'uomo → gli uomini</span> (კაცი), <span class="it">la mano → le mani</span> (ხელი), <span class="it">l'uovo → le uova</span> (კვერცხი).</div>
+    <p>ზედსართავი ეთანხმება არსებითს და ჩვეულებრივ მის შემდეგ დგება: <span class="it">la casa rossa, i gatti neri</span>.</p>
+  </div></details>
+
+  <details class="card gr"><summary>4. პირის ნაცვალსახელები</summary><div class="body">
+    <div class="scroll"><table class="tbl"><tr><th>იტალიური</th><th>ქართული</th><th>იტალიური</th><th>ქართული</th></tr>
+      <tr><td class="it">io</td><td>მე</td><td class="it">noi</td><td>ჩვენ</td></tr>
+      <tr><td class="it">tu</td><td>შენ</td><td class="it">voi</td><td>თქვენ</td></tr>
+      <tr><td class="it">lui / lei</td><td>ის (კაცი / ქალი)</td><td class="it">loro</td><td>ისინი</td></tr>
+      <tr><td class="it">Lei</td><td>თქვენ (თავაზიანი)</td><td></td><td></td></tr>
+    </table></div>
+    <div class="note">ნაცვალსახელი ხშირად გამოტოვებულია — ზმნის დაბოლოება პირს უკვე აჩვენებს: <span class="it">Parlo italiano</span>.</div>
+  </div></details>
+
+  <details class="card gr"><summary>5. ზმნები: აწმყო დრო (presente)</summary><div class="body">
+    <div class="scroll"><table class="tbl"><tr><th></th><th>parl<span class="end">are</span><br>ლაპარაკი</th><th>ved<span class="end">ere</span><br>ხედვა</th><th>dorm<span class="end">ire</span><br>ძილი</th><th>cap<span class="end">ire</span><br>გაგება</th></tr>
+      <tr><td class="it">io</td><td class="it">parl<span class="end">o</span></td><td class="it">ved<span class="end">o</span></td><td class="it">dorm<span class="end">o</span></td><td class="it">cap<span class="end">isco</span></td></tr>
+      <tr><td class="it">tu</td><td class="it">parl<span class="end">i</span></td><td class="it">ved<span class="end">i</span></td><td class="it">dorm<span class="end">i</span></td><td class="it">cap<span class="end">isci</span></td></tr>
+      <tr><td class="it">lui/lei</td><td class="it">parl<span class="end">a</span></td><td class="it">ved<span class="end">e</span></td><td class="it">dorm<span class="end">e</span></td><td class="it">cap<span class="end">isce</span></td></tr>
+      <tr><td class="it">noi</td><td class="it">parl<span class="end">iamo</span></td><td class="it">ved<span class="end">iamo</span></td><td class="it">dorm<span class="end">iamo</span></td><td class="it">cap<span class="end">iamo</span></td></tr>
+      <tr><td class="it">voi</td><td class="it">parl<span class="end">ate</span></td><td class="it">ved<span class="end">ete</span></td><td class="it">dorm<span class="end">ite</span></td><td class="it">cap<span class="end">ite</span></td></tr>
+      <tr><td class="it">loro</td><td class="it">parl<span class="end">ano</span></td><td class="it">ved<span class="end">ono</span></td><td class="it">dorm<span class="end">ono</span></td><td class="it">cap<span class="end">iscono</span></td></tr>
+    </table></div>
+  </div></details>
+
+  <details class="card gr"><summary>6. მთავარი არაწესიერი ზმნები</summary><div class="body">
+    <div class="scroll"><table class="tbl"><tr><th></th><th>essere<br>ყოფნა</th><th>avere<br>ქონა</th><th>andare<br>წასვლა</th><th>fare<br>კეთება</th><th>volere<br>ნდომა</th></tr>
+      <tr><td class="it">io</td><td class="it">sono</td><td class="it">ho</td><td class="it">vado</td><td class="it">faccio</td><td class="it">voglio</td></tr>
+      <tr><td class="it">tu</td><td class="it">sei</td><td class="it">hai</td><td class="it">vai</td><td class="it">fai</td><td class="it">vuoi</td></tr>
+      <tr><td class="it">lui/lei</td><td class="it">è</td><td class="it">ha</td><td class="it">va</td><td class="it">fa</td><td class="it">vuole</td></tr>
+      <tr><td class="it">noi</td><td class="it">siamo</td><td class="it">abbiamo</td><td class="it">andiamo</td><td class="it">facciamo</td><td class="it">vogliamo</td></tr>
+      <tr><td class="it">voi</td><td class="it">siete</td><td class="it">avete</td><td class="it">andate</td><td class="it">fate</td><td class="it">volete</td></tr>
+      <tr><td class="it">loro</td><td class="it">sono</td><td class="it">hanno</td><td class="it">vanno</td><td class="it">fanno</td><td class="it">vogliono</td></tr>
+    </table></div>
+    <div class="note">ასაკი <b>avere</b>-ით გამოიხატება: <span class="it">Ho trent'anni</span> — „ოცდაათი წლის ვარ“.</div>
+  </div></details>
+
+  <details class="card gr"><summary>7. უარყოფა და კითხვა</summary><div class="body">
+    <p><b>უარყოფა:</b> ზმნის წინ <span class="it">non</span>: <span class="it">Non capisco</span> — „არ მესმის“.</p>
+    <p><b>კითხვა:</b> სიტყვათა რიგი არ იცვლება, მხოლოდ ინტონაცია: <span class="it">Parli italiano?</span></p>
+    <div class="scroll"><table class="tbl">
+      <tr><td class="it">chi?</td><td>ვინ?</td><td class="it">dove?</td><td>სად?</td></tr>
+      <tr><td class="it">che cosa?</td><td>რა?</td><td class="it">quando?</td><td>როდის?</td></tr>
+      <tr><td class="it">come?</td><td>როგორ?</td><td class="it">perché?</td><td>რატომ?</td></tr>
+      <tr><td class="it">quanto?</td><td>რამდენი?</td><td class="it">quale?</td><td>რომელი?</td></tr>
+    </table></div>
+  </div></details>
+
+  <details class="card gr"><summary>8. წინდებულები</summary><div class="body">
+    <div class="scroll"><table class="tbl"><tr><th>წინდებული</th><th>მნიშვნელობა</th><th>მაგალითი</th></tr>
+      <tr><td class="it">di</td><td>-ის, -გან</td><td class="it">il libro di Marco — მარკოს წიგნი</td></tr>
+      <tr><td class="it">a</td><td>-ში (ქალაქი), -თან</td><td class="it">vado a Roma — რომში მივდივარ</td></tr>
+      <tr><td class="it">da</td><td>-დან, -თან (პირი)</td><td class="it">vengo da Tbilisi — თბილისიდან ვარ</td></tr>
+      <tr><td class="it">in</td><td>-ში (ქვეყანა)</td><td class="it">abito in Italia — იტალიაში ვცხოვრობ</td></tr>
+      <tr><td class="it">su</td><td>-ზე</td><td class="it">sul tavolo — მაგიდაზე</td></tr>
+      <tr><td class="it">con</td><td>-თან ერთად</td><td class="it">con te — შენთან ერთად</td></tr>
+      <tr><td class="it">per</td><td>-თვის</td><td class="it">per te — შენთვის</td></tr>
+    </table></div>
+  </div></details>
+
+  <details class="card gr"><summary>9. დროები: აწმყო, წარსული, მომავალი, პირობითი, ბრძანებითი</summary><div class="body">
+    <p><b>აწმყო — Presente</b>: რაც ახლა ხდება ან ჩვეულებრივ ხდება. <span class="it">Io parlo</span> — ვლაპარაკობ.</p>
+    <p><b>წარსული — Passato prossimo</b>: დამხმარე ზმნა (<span class="it">avere</span> ან <span class="it">essere</span>) აწმყოში + მიმღეობა. <span class="it">Ho parlato</span> — ვილაპარაკე. მიმღეობა: <span class="it">-are → -ato, -ere → -uto, -ire → -ito</span>.</p>
+    <div class="note"><b>essere</b> გამოიყენება მოძრაობის, მდგომარეობის ცვლილების ზმნებთან და უკუქცევით ზმნებთან. მაშინ მიმღეობა სქესსა და რიცხვში ეთანხმება: <span class="it">Maria è andata, loro sono andati</span>.</div>
+    <p><b>მომავალი — Futuro semplice</b>: <span class="it">-ò, -ai, -à, -emo, -ete, -anno</span>. <span class="it">-are</span> ზმნებში <i>a</i> გადადის <i>e</i>-ში: <span class="it">parlare → parlerò</span> — ვილაპარაკებ.</p>
+    <p><b>უსრული წარსული — Imperfetto</b>: ჩვევა, ფონი, აღწერა. დაბოლოებები: <span class="it">-vo, -vi, -va, -vamo, -vate, -vano</span> (<span class="it">parlavo, vedevo, dormivo</span>). არაწესიერი: <span class="it">ero</span> (essere), <span class="it">facevo</span>, <span class="it">dicevo</span>, <span class="it">bevevo</span>. <i>Da bambino giocavo sempre fuori.</i> — ბავშვობაში ყოველთვის გარეთ ვთამაშობდი.</p>
+    <div class="note"><b>Ho mangiato</b> = შევჭამე (ერთხელ, დასრულებული). <b>Mangiavo</b> = ვჭამდი / ვჭამდი ხოლმე (პროცესი ან ჩვევა).</div>
+    <p><b>პირობითი — Condizionale</b>: ფუძე როგორც მომავალში + <span class="it">-ei, -esti, -ebbe, -emmo, -este, -ebbero</span>. თავაზიანი თხოვნა: <span class="it">Vorrei un caffè</span> — ყავა მინდოდა; <span class="it">Potrebbe aiutarmi?</span> — დამეხმარებოდით?</p>
+    <p><b>ბრძანებითი — Imperativo</b>: <span class="it">-are</span>: tu <span class="it">parla!</span>, Lei <span class="it">parli!</span>; <span class="it">-ere/-ire</span>: tu <span class="it">vedi!</span>, Lei <span class="it">veda!</span>; noi <span class="it">-iamo</span>, voi <span class="it">-ate/-ete/-ite</span>. არაწესიერი: <span class="it">sii, abbi, va', fa', di', da', sta'</span>. უარყოფაში tu-ს ფორმა <span class="it">non + infinito</span>: <span class="it">Non parlare!</span></p>
+    <p><button class="btn" onclick="go('verbi')">⏳ ნახე 500-ზე მეტი ზმნა დროებში</button></p>
+  </div></details>
+
+  <h3 class="gh">📊 სასარგებლო ცხრილები</h3>
+  <details class="card gr" open><summary>შერწყმული წინდებულები (al, della, nel…)</summary><div class="body"><div class="scroll"><table class="tbl prep">
+    <tr><th></th><th>il</th><th>lo</th><th>l'</th><th>la</th><th>i</th><th>gli</th><th>le</th></tr>
+    <tr><td>di</td><td>del</td><td>dello</td><td>dell'</td><td>della</td><td>dei</td><td>degli</td><td>delle</td></tr>
+    <tr><td>a</td><td>al</td><td>allo</td><td>all'</td><td>alla</td><td>ai</td><td>agli</td><td>alle</td></tr>
+    <tr><td>da</td><td>dal</td><td>dallo</td><td>dall'</td><td>dalla</td><td>dai</td><td>dagli</td><td>dalle</td></tr>
+    <tr><td>in</td><td>nel</td><td>nello</td><td>nell'</td><td>nella</td><td>nei</td><td>negli</td><td>nelle</td></tr>
+    <tr><td>su</td><td>sul</td><td>sullo</td><td>sull'</td><td>sulla</td><td>sui</td><td>sugli</td><td>sulle</td></tr>
+  </table></div></div></details>
+  <details class="card gr"><summary>რომელი არტიკლი? (სქემა)</summary><div class="body"><div class="flow">
+    <div class="q">მამრობითი, იწყება ხმოვნით?</div><div class="a">კი → <b class="it">l'</b> / <b class="it">gli</b> (l'amico)</div>
+    <div class="q">იწყება s+თანხმოვნით, z, gn, ps?</div><div class="a">კი → <b class="it">lo</b> / <b class="it">gli</b> (lo zio)</div>
+    <div class="q">სხვა მამრობითი</div><div class="a">→ <b class="it">il</b> / <b class="it">i</b> (il gatto)</div>
+    <div class="q">მდედრობითი</div><div class="a">→ <b class="it">la</b> (ხმოვნის წინ <b class="it">l'</b>) / <b class="it">le</b></div>
+  </div></div></details>
+  <details class="card gr"><summary>რიცხვები</summary><div class="body"><div class="two" id="nums"></div></div></details>
+</section>
+
+<!-- ===== PHRASES ===== -->
+<style>
+.grid.ph{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.phg{margin:18px 0 8px;font-size:18px}
+</style>
+<section id="frasi" class="view">
+  <h2>💬 სასარგებლო ფრაზები</h2>
+  <p class="lead">150 ფრაზა ყოველდღიური სიტუაციებისთვის. 🔊 — მოისმინე, ☆ — შეინახე რჩეულებში.</p>
+  <div class="row" style="justify-content:flex-start;margin-bottom:12px"><button class="btn ghost" id="phTest">📝 ფრაზების ტესტი</button></div>
+  <div class="search"><input id="pq" type="search" placeholder="ძებნა: conto / ანგარიში…" autocomplete="off"></div>
+  <div class="chips" id="pChips"></div>
+  <div class="count" id="pCount"></div>
+  <div id="phList"></div>
+</section>
+
+<!-- ===== VERBS IN TENSES ===== -->
+<style>
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.timeline div{padding:10px;border-radius:12px;text-align:center;font-size:14px;border:2px solid var(--butter);background:#fff}
+.timeline b{display:block;font-size:16px}
+.timeline .p{background:#fdecea}.timeline .n{background:var(--green-s)}.timeline .f{background:#e6f0fb}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.vrow{cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border:2px solid var(--butter);background:#fff;border-radius:12px;text-align:left;width:100%}
+.vrow .t{flex:1;min-width:0}.vrow b{font-family:Fraunces,serif;font-size:17px}.vrow small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.irr{font-size:10px;background:var(--red-s);color:var(--red);border-radius:6px;padding:1px 5px;margin-left:4px;font-family:"Noto Sans Georgian",sans-serif;vertical-align:middle}
+.more{display:block;margin:14px auto}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(20,40,60,.45);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .box{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;border-top:4px solid var(--butter);padding:16px 16px 30px}
+@media (min-width:700px){.sheet{align-items:center}.sheet .box{border-radius:20px;border:4px solid var(--butter)}}
+.shead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.shead h3{font-family:Fraunces,serif;font-size:28px}.shead .k{color:var(--mute)}
+.shead .x{margin-left:auto;font-size:22px;border:0;background:#fff;border-radius:50%;width:38px;height:38px}
+.tenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.tense{padding:12px;border-width:2px}
+.tense h4{margin:0 0 6px;font-size:15px}
+.tense.c h4{color:#8a5a9e}.tense.i h4{color:#b8860b}.tense.p h4{color:var(--red)}.tense.n h4{color:var(--green)}.tense.f h4{color:#2f6fb0}
+.tense table{width:100%;border-collapse:collapse;font-size:15px}
+.tense td{padding:5px 2px;border-bottom:1px solid var(--line)}
+.tense td.pr{color:var(--mute);font-size:13px;width:84px}
+.tense td.fm{font-family:Fraunces,serif;font-weight:600}
+.tense .ib{font-size:14px;padding:2px}
+</style>
+<section id="verbi" class="view">
+  <h2>⏳ ზმნები დროებში</h2>
+  <p class="lead">დააჭირე ზმნას და ნახავ მის ფორმებს 6 დროში/კილოში. ☆ — რჩეულებში დამატება.</p>
+  <div class="timeline" style="grid-template-columns:repeat(3,1fr)"><div class="p"><b>⬅️ წარსული</b><span class="it">prossimo · imperfetto</span></div><div class="n"><b>⏺ აწმყო</b><span class="it">Presente</span></div><div class="f"><b>მომავალი ➡️</b><span class="it">Futuro</span></div><div style="background:#f1e8f7"><b>🎩 პირობითი</b><span class="it">Condizionale</span></div><div style="background:#fff3cc"><b>📣 ბრძანებითი</b><span class="it">Imperativo</span></div></div>
+  <div class="search"><input id="vq" type="search" placeholder="ძებნა: mangiare / ჭამა…" autocomplete="off"></div>
+  <div class="chips" id="vChips"></div>
+  <div class="count" id="vCount"></div>
+  <div class="vlist" id="vList"></div>
+  <button class="btn ghost more" id="vMore">მეტის ჩვენება</button>
+</section>
+<div class="sheet" id="sheet"><div class="box" id="sheetBox"></div></div>
+
+<!-- ===== ALPHABET ===== -->
+<style>
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.letter{padding:12px;text-align:center;border:3px solid var(--butter);background:#fff;border-radius:var(--r);transition:transform .15s}
+.letter:active{transform:scale(.96)}
+.letter .L{font-family:Fraunces,serif;font-size:40px;line-height:1;color:var(--green)}
+.letter .L span{color:var(--red);font-size:30px}
+.letter .nm{font-weight:700;margin-top:4px}.letter .nm i{font-style:normal;color:var(--mute);font-weight:400}
+.letter .ex{font-size:14px;margin-top:6px}.letter .ex .e{font-size:26px;display:block}
+.letter .snd{font-size:12px;color:var(--mute);margin-top:4px}
+.letter.foreign{border-style:dashed}
+.spell{padding:16px;margin:16px 0}
+.spell .out{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.spell .out span{padding:6px 10px;border-radius:10px;background:var(--butter-s);border:2px solid var(--butter);font-family:Fraunces,serif}
+</style>
+<section id="alfabeto" class="view">
+  <h2>🔤 იტალიური ანბანი</h2>
+  <p class="lead">იტალიურ ანბანში 21 ასოა. კიდევ 5 ასო (J, K, W, X, Y) მხოლოდ უცხო სიტყვებში გვხვდება. დააჭირე ასოს, რომ მოისმინო მისი სახელი 🔊</p>
+  <div class="abc" id="abc"></div>
+  <div class="card spell"><h3>✨ დაასპელე შენი სახელი იტალიურად</h3>
+    <p class="lead" style="margin:4px 0 8px">ჩაწერე სახელი ლათინური ასოებით (მაგ. Mariam) — იტალიელები ტელეფონზე ასე კარნახობენ.</p>
+    <div class="search"><input id="spellIn" placeholder="Mariam" autocomplete="off"></div>
+    <div class="out" id="spellOut"></div>
+  </div>
+  <div class="card spell"><h3>მახვილიანი ხმოვნები</h3>
+    <p style="margin:6px 0 0"><span class="it">à è é ì ò ù</span> — მახვილი სიტყვის ბოლოს ცვლის მნიშვნელობას: <span class="it">è</span> „არის“ ≠ <span class="it">e</span> „და“; <span class="it">città</span> „ქალაქი“, <span class="it">caffè</span> „ყავა“, <span class="it">perché</span> „რატომ / იმიტომ რომ“.</p>
+  </div>
+</section>
+
+<!-- ===== FAVORITES ===== -->
+<section id="preferiti" class="view">
+  <h2>⭐ ჩემი რჩეული</h2>
+  <p class="lead">აქ ინახება სიტყვები და ზმნები, რომლებსაც ☆ ნიშნით მონიშნავ ლექსიკონში ან „ზმნები დროებში“.</p>
+  <div class="row" style="justify-content:flex-start;margin-bottom:14px"><button class="btn" id="favPractice">🃏 ივარჯიშე რჩეულ სიტყვებზე</button><button class="btn ghost" id="favQuiz">📚 ტესტი რჩეულებზე</button></div>
+  <h3 style="margin:6px 0 10px">სიტყვები</h3>
+  <div class="grid" id="favWords"></div>
+  <h3 style="margin:18px 0 10px">ფრაზები</h3>
+  <div class="grid ph" id="favPhrases"></div>
+  <h3 style="margin:18px 0 10px">ზმნები</h3>
+  <div class="vlist" id="favVerbs"></div>
+</section>
+
+<!-- ===== CONFETTI ===== -->
+<style>
+.conf{position:fixed;top:-40px;z-index:50;font-size:26px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.word .pic{font-size:30px;flex:0 0 auto;width:40px;text-align:center}
+.bigpic{font-size:84px;text-align:center;line-height:1.1;margin:4px 0 14px;animation:bob 2.4s ease-in-out infinite}
+</style>
+
+<!-- ===== PROGRESS ===== -->
+<style>
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.panel{padding:16px}.panel h3{font-size:18px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.kpi{padding:12px;text-align:center}.kpi b{display:block;font-size:28px;font-family:Fraunces,serif;color:var(--green)}.kpi span{font-size:13px;color:var(--mute)}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:130px 1fr 48px;gap:8px;align-items:center;font-size:14px}
+.bar .tr{height:12px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:6px}
+.bar .v{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+</style>
+<section id="progresso" class="view">
+  <h2>პროგრესის მაჩვენებელი</h2>
+  <p class="lead">შედეგები ინახება ამ ბრაუზერში.</p>
+  <div class="kpis"><div class="card kpi"><b id="kLearned">0</b><span>ნასწავლი სიტყვა</span></div><div class="card kpi"><b id="kAcc">0%</b><span>საშუალო სიზუსტე</span></div><div class="card kpi"><b id="kBest">–</b><span>საუკეთესო გამოცდა</span></div></div>
+  <div class="panels">
+    <div class="card panel"><h3>სიზუსტე თამაშებსა და ტესტებში</h3><div class="bars" id="progChart"></div></div>
+    <div class="card panel"><h3>ნასწავლი სიტყვები თემების მიხედვით</h3><div class="bars" id="learnChart"></div></div>
+  </div>
+  <p style="margin-top:14px"><button class="btn ghost" id="resetStats">პროგრესის განულება</button></p>
+</section>
+</main>
+
+<script>
+// ---------- DATA: [italian, georgian, gender] ----------
+const CATS=[
+ {id:"saluti",name:"მისალმება",icon:"👋",w:[["ciao","გამარჯობა / ნახვამდის"],["buongiorno","დილა მშვიდობისა"],["buonasera","საღამო მშვიდობისა"],["buonanotte","ღამე მშვიდობისა"],["arrivederci","ნახვამდის"],["grazie","გმადლობთ"],["prego","არაფრის / გეთაყვა"],["per favore","გთხოვთ"],["scusi","უკაცრავად"],["sì","დიახ"],["no","არა"],["come stai?","როგორ ხარ?"],["piacere","სასიამოვნოა"]]},
+ {id:"famiglia",name:"ოჯახი",icon:"👪",w:[["la madre","დედა","f"],["il padre","მამა","m"],["il figlio","ვაჟიშვილი","m"],["la figlia","ქალიშვილი","f"],["il fratello","ძმა","m"],["la sorella","და","f"],["il nonno","ბაბუა","m"],["la nonna","ბებია","f"],["il marito","ქმარი","m"],["la moglie","ცოლი","f"],["lo zio","ბიძა","m"],["la zia","დეიდა / მამიდა","f"],["il cugino","ბიძაშვილი","m"],["i genitori","მშობლები","m"]]},
+ {id:"carriera",name:"კარიერა",icon:"💼",w:[["il lavoro","სამსახური","m"],["il colloquio","გასაუბრება","m"],["lo stipendio","ხელფასი","m"],["il capo","უფროსი","m"],["il collega","კოლეგა","m"],["l'ufficio","ოფისი","m"],["la riunione","შეხვედრა, თათბირი","f"],["il contratto","კონტრაქტი","m"],["l'azienda","კომპანია","f"],["il curriculum","რეზიუმე (CV)","m"],["l'esperienza","გამოცდილება","f"],["il medico","ექიმი","m"],["l'avvocato","ადვოკატი","m"],["l'ingegnere","ინჟინერი","m"],["l'insegnante","მასწავლებელი","m"],["lavorare","მუშაობა"]]},
+ {id:"viaggio",name:"მოგზაურობა",icon:"✈️",w:[["il viaggio","მოგზაურობა","m"],["la valigia","ჩემოდანი","f"],["il passaporto","პასპორტი","m"],["il biglietto","ბილეთი","m"],["l'aereo","თვითმფრინავი","m"],["l'aeroporto","აეროპორტი","m"],["il treno","მატარებელი","m"],["la stazione","სადგური","f"],["l'autobus","ავტობუსი","m"],["il binario","ბაქანი","m"],["la partenza","გამგზავრება","f"],["l'arrivo","ჩამოსვლა","m"],["la prenotazione","ჯავშანი","f"],["l'albergo","სასტუმრო","m"],["la strada","ქუჩა, გზა","f"]]},
+ {id:"ristorante",name:"კაფე / რესტორანი",icon:"☕",w:[["il ristorante","რესტორანი","m"],["il bar","კაფე-ბარი","m"],["il menù","მენიუ","m"],["il conto","ანგარიში","m"],["il cameriere","მიმტანი","m"],["il tavolo","მაგიდა","m"],["il cucchiaio","კოვზი","m"],["la forchetta","ჩანგალი","f"],["il coltello","დანა","m"],["il bicchiere","ჭიქა","m"],["il piatto","თეფში, კერძი","m"],["la colazione","საუზმე","f"],["il pranzo","სადილი","m"],["la cena","ვახშამი","f"],["la mancia","ჩაის ფული (თიფი)","f"],["il conto, per favore","ანგარიში, თუ შეიძლება"]]},
+ {id:"turismo",name:"ტურიზმი",icon:"🏛️",w:[["il museo","მუზეუმი","m"],["la chiesa","ეკლესია","f"],["il castello","ციხე-სიმაგრე","m"],["la piazza","მოედანი","f"],["il ponte","ხიდი","m"],["il monumento","ძეგლი","m"],["la spiaggia","პლაჟი","f"],["il mare","ზღვა","m"],["la montagna","მთა","f"],["la mappa","რუკა","f"],["la guida","გიდი","f"],["la foto","ფოტო","f"],["l'ufficio turistico","ტურისტული ცენტრი","m"],["dov'è…?","სად არის…?"]]},
+ {id:"shopping",name:"მაღაზია / შოპინგი",icon:"🛍️",w:[["il negozio","მაღაზია","m"],["il supermercato","სუპერმარკეტი","m"],["il mercato","ბაზარი","m"],["il prezzo","ფასი","m"],["i soldi","ფული","m"],["la carta di credito","საკრედიტო ბარათი","f"],["i saldi","ფასდაკლებები","m"],["la taglia","ზომა (ტანსაცმლის)","f"],["il camerino","გამოსაცდელი ოთახი","m"],["la camicia","პერანგი","f"],["i pantaloni","შარვალი","m"],["le scarpe","ფეხსაცმელი","f"],["il vestito","კაბა","m"],["la borsa","ჩანთა","f"],["quanto costa?","რა ღირს?"],["caro","ძვირი"],["economico","იაფი"]]},
+ {id:"frutta",name:"ხილი",icon:"🍎",w:[["la mela","ვაშლი","f"],["la pera","მსხალი","f"],["l'arancia","ფორთოხალი","f"],["la banana","ბანანი","f"],["l'uva","ყურძენი","f"],["la fragola","მარწყვი","f"],["la ciliegia","ბალი","f"],["la pesca","ატამი","f"],["l'albicocca","გარგარი","f"],["il limone","ლიმონი","m"],["l'anguria","საზამთრო","f"],["il melone","ნესვი","m"],["il fico","ლეღვი","m"],["la prugna","ქლიავი","f"],["il melograno","ბროწეული","m"]]},
+ {id:"verdura",name:"ბოსტნეული",icon:"🥕",w:[["il pomodoro","პომიდორი","m"],["il cetriolo","კიტრი","m"],["la patata","კარტოფილი","f"],["la cipolla","ხახვი","f"],["l'aglio","ნიორი","m"],["la carota","სტაფილო","f"],["il cavolo","კომბოსტო","m"],["la melanzana","ბადრიჯანი","f"],["il peperone","ბულგარული წიწაკა","m"],["la zucchina","ყაბაყი","f"],["l'insalata","სალათა","f"],["i fagioli","ლობიო","m"],["gli spinaci","ისპანახი","m"],["il prezzemolo","ოხრახუში","m"]]},
+ {id:"cibo",name:"საკვები და სასმელი",icon:"🍝",w:[["il pane","პური","m"],["l'acqua","წყალი","f"],["il latte","რძე","m"],["il formaggio","ყველი","m"],["la carne","ხორცი","f"],["il pesce","თევზი","m"],["l'uovo","კვერცხი","m"],["il vino","ღვინო","m"],["il caffè","ყავა","m"],["il tè","ჩაი","m"],["lo zucchero","შაქარი","m"],["il sale","მარილი","m"],["il riso","ბრინჯი","m"],["la pasta","მაკარონი (პასტა)","f"]]},
+ {id:"date",name:"თარიღები",icon:"📅",w:[["lunedì","ორშაბათი","m"],["martedì","სამშაბათი","m"],["mercoledì","ოთხშაბათი","m"],["giovedì","ხუთშაბათი","m"],["venerdì","პარასკევი","m"],["sabato","შაბათი","m"],["domenica","კვირა","f"],["gennaio","იანვარი"],["febbraio","თებერვალი"],["marzo","მარტი"],["aprile","აპრილი"],["maggio","მაისი"],["giugno","ივნისი"],["luglio","ივლისი"],["agosto","აგვისტო"],["settembre","სექტემბერი"],["ottobre","ოქტომბერი"],["novembre","ნოემბერი"],["dicembre","დეკემბერი"],["la data","თარიღი","f"],["il compleanno","დაბადების დღე","m"],["il fine settimana","შაბათ-კვირა","m"],["che giorno è oggi?","რა დღეა დღეს?"]]},
+ {id:"stagioni",name:"წელიწადის დროები და ამინდი",icon:"🌦️",w:[["la primavera","გაზაფხული","f"],["l'estate","ზაფხული","f"],["l'autunno","შემოდგომა","m"],["l'inverno","ზამთარი","m"],["il tempo","ამინდი","m"],["il sole","მზე","m"],["la pioggia","წვიმა","f"],["la neve","თოვლი","f"],["il vento","ქარი","m"],["la nuvola","ღრუბელი","f"],["fa caldo","ცხელა"],["fa freddo","ცივა"],["piove","წვიმს"],["nevica","თოვს"]]},
+ {id:"tempo",name:"დრო",icon:"⏰",w:[["oggi","დღეს"],["domani","ხვალ"],["ieri","გუშინ"],["il giorno","დღე","m"],["la settimana","კვირა (შვიდი დღე)","f"],["il mese","თვე","m"],["l'anno","წელი","m"],["l'ora","საათი (60 წთ)","f"],["la mattina","დილა","f"],["la sera","საღამო","f"],["la notte","ღამე","f"],["adesso","ახლა"],["sempre","ყოველთვის"],["mai","არასდროს"]]},
+ {id:"casa",name:"სახლი",icon:"🏠",w:[["la casa","სახლი","f"],["la porta","კარი","f"],["la finestra","ფანჯარა","f"],["la sedia","სკამი","f"],["il letto","საწოლი","m"],["la cucina","სამზარეულო","f"],["il bagno","აბაზანა","m"],["la camera","ოთახი","f"],["la chiave","გასაღები","f"],["lo specchio","სარკე","m"],["la lampada","ლამპა","f"]]},
+ {id:"corpo",name:"სხეული",icon:"🧍",w:[["la testa","თავი","f"],["l'occhio","თვალი","m"],["il naso","ცხვირი","m"],["la bocca","პირი","f"],["la mano","ხელი","f"],["il braccio","მკლავი","m"],["la gamba","ფეხი","f"],["il piede","ტერფი","m"],["l'orecchio","ყური","m"],["il cuore","გული","m"],["i capelli","თმა","m"],["il dente","კბილი","m"]]},
+ {id:"colori",name:"ფერები",icon:"🎨",w:[["rosso","წითელი"],["blu","ლურჯი"],["azzurro","ცისფერი"],["verde","მწვანე"],["giallo","ყვითელი"],["nero","შავი"],["bianco","თეთრი"],["arancione","ნარინჯისფერი"],["rosa","ვარდისფერი"],["viola","იისფერი"],["grigio","ნაცრისფერი"],["marrone","ყავისფერი"]]},
+ {id:"animali",name:"ცხოველები",icon:"🐾",w:[["il cane","ძაღლი","m"],["il gatto","კატა","m"],["il cavallo","ცხენი","m"],["l'uccello","ჩიტი","m"],["la mucca","ძროხა","f"],["la pecora","ცხვარი","f"],["il maiale","ღორი","m"],["il topo","თაგვი","m"],["il lupo","მგელი","m"],["l'orso","დათვი","m"],["la gallina","ქათამი","f"],["il coniglio","ბოცვერი","m"]]},
+ {id:"verbi",name:"ზმნები",icon:"🏃",w:[["essere","ყოფნა"],["avere","ქონა"],["andare","წასვლა"],["venire","მოსვლა"],["fare","კეთება"],["mangiare","ჭამა"],["bere","დალევა"],["parlare","ლაპარაკი"],["dormire","ძილი"],["vedere","დანახვა"],["capire","გაგება"],["volere","ნდომა"],["potere","შეძლება"],["sapere","ცოდნა"],["comprare","ყიდვა"],["abitare","ცხოვრება (ბინადრობა)"]]},
+ {id:"aggettivi",name:"ზედსართავები",icon:"✨",w:[["grande","დიდი"],["piccolo","პატარა"],["bello","ლამაზი"],["brutto","უშნო"],["buono","კარგი"],["cattivo","ცუდი"],["caldo","ცხელი"],["freddo","ცივი"],["nuovo","ახალი"],["vecchio","ძველი / მოხუცი"],["felice","ბედნიერი"],["stanco","დაღლილი"]]}
+];
+const ALL=[];const seen=new Set();
+// pictures (emoji illustrations) for words
+const EMO={"ciao":"👋","buongiorno":"🌞","buonanotte":"😴","grazie":"🙏","piacere":"🤝",
+"la madre":"👩","il padre":"👨","il figlio":"👦","la figlia":"👧","il nonno":"👴","la nonna":"👵","il marito":"🤵","la moglie":"👰","i genitori":"👫","il cugino":"🧒","lo zio":"🧔",
+"il lavoro":"💼","lo stipendio":"💰","l'ufficio":"🏢","il contratto":"📝","il medico":"🩺","l'avvocato":"⚖️","l'ingegnere":"👷","l'insegnante":"🧑‍🏫","il colloquio":"🤝","il curriculum":"📄",
+"il viaggio":"🗺️","la valigia":"🧳","il passaporto":"🛂","il biglietto":"🎫","l'aereo":"✈️","l'aeroporto":"🛫","il treno":"🚆","la stazione":"🚉","l'autobus":"🚌","l'albergo":"🏨","la strada":"🛣️",
+"il ristorante":"🍽️","il bar":"☕","il menù":"📋","il conto":"🧾","il cameriere":"🤵","il cucchiaio":"🥄","la forchetta":"🍴","il coltello":"🔪","il bicchiere":"🥂","la colazione":"🥐","il pranzo":"🍲","la cena":"🕯️","la mancia":"💶",
+"il museo":"🏛️","la chiesa":"⛪","il castello":"🏰","il ponte":"🌉","il monumento":"🗽","la spiaggia":"🏖️","il mare":"🌊","la montagna":"⛰️","la mappa":"🗺️","la foto":"📷",
+"il negozio":"🏬","il supermercato":"🛒","il mercato":"🧺","i soldi":"💶","la carta di credito":"💳","i saldi":"🏷️","la camicia":"👔","i pantaloni":"👖","le scarpe":"👟","il vestito":"👗","la borsa":"👜",
+"la mela":"🍎","la pera":"🍐","l'arancia":"🍊","la banana":"🍌","l'uva":"🍇","la fragola":"🍓","la ciliegia":"🍒","la pesca":"🍑","il limone":"🍋","l'anguria":"🍉","il melone":"🍈",
+"il pomodoro":"🍅","il cetriolo":"🥒","la patata":"🥔","la cipolla":"🧅","l'aglio":"🧄","la carota":"🥕","il cavolo":"🥬","la melanzana":"🍆","il peperone":"🫑","l'insalata":"🥗","i fagioli":"🫘","il prezzemolo":"🌿",
+"il pane":"🍞","l'acqua":"💧","il latte":"🥛","il formaggio":"🧀","la carne":"🥩","il pesce":"🐟","l'uovo":"🥚","il vino":"🍷","il caffè":"☕","il tè":"🍵","il sale":"🧂","il riso":"🍚","la pasta":"🍝",
+"il compleanno":"🎂","la data":"📅","la primavera":"🌸","l'estate":"🏝️","l'autunno":"🍂","l'inverno":"❄️","il sole":"☀️","la pioggia":"🌧️","la neve":"🌨️","il vento":"💨","la nuvola":"☁️","fa caldo":"🥵","fa freddo":"🥶","piove":"☔","nevica":"⛄",
+"il giorno":"🌞","la notte":"🌙","la mattina":"🌅","la sera":"🌆","l'ora":"⏰",
+"la casa":"🏠","la porta":"🚪","la finestra":"🪟","la sedia":"🪑","il letto":"🛏️","la cucina":"🍳","il bagno":"🛁","la chiave":"🔑","lo specchio":"🪞","la lampada":"💡",
+"l'occhio":"👁️","il naso":"👃","la bocca":"👄","la mano":"✋","il braccio":"💪","la gamba":"🦵","il piede":"🦶","l'orecchio":"👂","il cuore":"❤️","i capelli":"💇","il dente":"🦷",
+"rosso":"🔴","blu":"🔵","verde":"🟢","giallo":"🟡","nero":"⚫","bianco":"⚪","arancione":"🟠","viola":"🟣","marrone":"🟤","rosa":"🌷",
+"il cane":"🐕","il gatto":"🐈","il cavallo":"🐎","l'uccello":"🐦","la mucca":"🐄","la pecora":"🐑","il maiale":"🐖","il topo":"🐭","il lupo":"🐺","l'orso":"🐻","la gallina":"🐔","il coniglio":"🐇",
+"mangiare":"🍽️","bere":"🥤","dormire":"😴","parlare":"🗣️","grande":"🐘","piccolo":"🐜","felice":"😊","stanco":"🥱","caldo":"🔥","freddo":"🧊"};
+CATS.forEach(c=>c.w.forEach(w=>{const o={it:w[0],ka:w[1],g:w[2]||"",cat:c.id,e:EMO[w[0]]||""};c.list=(c.list||[]).concat(o);if(!seen.has(o.it)){seen.add(o.it);ALL.push(o)}}));
+
+const FILL=[
+ ["Io ___ italiano.","მე იტალიურად ვლაპარაკობ.","parlo",["parli","parla","parlano"]],
+ ["Noi ___ a Roma.","ჩვენ რომში ვცხოვრობთ.","abitiamo",["abitate","abita","abito"]],
+ ["Lei ___ una mela.","ის (ქალი) ვაშლს ჭამს.","mangia",["mangio","mangiamo","mangi"]],
+ ["Tu ___ stanco?","დაღლილი ხარ?","sei",["sono","è","siete"]],
+ ["Io ___ due fratelli.","ორი ძმა მყავს.","ho",["hai","ha","hanno"]],
+ ["___ libro è nuovo.","წიგნი ახალია.","Il",["La","Lo","Gli"]],
+ ["___ acqua è fredda.","წყალი ცივია.","L'",["La","Il","Lo"]],
+ ["___ studente è bravo.","სტუდენტი ნიჭიერია.","Lo",["Il","La","Gli"]],
+ ["Vado ___ stazione.","სადგურზე მივდივარ.","alla",["al","allo","alle"]],
+ ["Il libro è ___ tavolo.","წიგნი მაგიდაზეა.","sul",["sulla","nel","dal"]],
+ ["Loro ___ al cinema.","ისინი კინოში მიდიან.","vanno",["va","andiamo","vado"]],
+ ["Voi ___ il caffè?","თქვენ ყავას სვამთ?","bevete",["beviamo","bevono","bevi"]],
+ ["Scusi, non ___.","უკაცრავად, არ მესმის.","capisco",["capisce","capiamo","capite"]],
+ ["Che ___ è?","რომელი საათია?","ora",["anno","giorno","mese"]],
+ ["Mi ___ Anna.","მე ანა მქვია.","chiamo",["chiami","chiama","chiamano"]],
+ ["Quanti anni ___?","რამდენი წლის ხარ?","hai",["sei","ho","ha"]],
+ ["Oggi ___ caldo.","დღეს ცხელა.","fa",["è","ha","va"]],
+ ["Le case sono ___.","სახლები ლამაზია.","belle",["bello","belli","bella"]],
+ ["Domani ___ a Milano.","ხვალ მილანში მივდივართ.","andiamo",["vanno","vai","andate"]],
+ ["Lui ___ fare il medico.","მას ექიმობა უნდა.","vuole",["voglio","vuoi","vogliono"]],
+ ["Il gatto è ___.","კატა შავია.","nero",["nera","neri","nere"]],
+ ["Vengo ___ Georgia.","საქართველოდან ვარ.","dalla",["alla","nella","sulla"]],
+ ["Il conto, per ___.","ანგარიში, თუ შეიძლება.","favore",["piacere","prego","grazie"]],
+ ["Quanto ___ questa borsa?","რა ღირს ეს ჩანთა?","costa",["costi","costo","costano"]],
+ ["D'estate ___ caldo.","ზაფხულში ცხელა.","fa",["è","va","ha"]]
+];
+
+// ---------- STORAGE ----------
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const blank=()=>({pics:{c:0,t:0},match:{c:0,t:0},fill:{c:0,t:0},cards:{c:0,t:0},vocab:{c:0,t:0},verbs:{c:0,t:0},phr:{c:0,t:0},exam:{c:0,t:0,best:null}});
+let favs=new Set(store.get("is-fav",[]));
+let favV=new Set(store.get("is-favv",[]));
+let stats=Object.assign(blank(),store.get("is-stats",{}));
+let learned=new Set(store.get("is-learned",[]));
+function addStat(g,ok,word){stats[g].t++;if(ok){stats[g].c++;if(word){learned.add(word);store.set("is-learned",[...learned])}}store.set("is-stats",stats)}
+
+// ---------- HELPERS ----------
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function speak(t){try{const u=new SpeechSynthesisUtterance(t.replace(/[?…]/g,""));u.lang="it-IT";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const catSelect=(id,val)=>`<select id="${id}"><option value="all">🌍 ყველა თემა</option><option value="fav"${val==="fav"?" selected":""}>⭐ რჩეული</option>${CATS.map(c=>`<option value="${c.id}"${c.id===val?" selected":""}>${c.icon} ${c.name}</option>`).join("")}</select>`;
+const pool=cat=>{if(cat==="all")return ALL;if(cat==="fav"){const f=ALL.filter(w=>favs.has(w.it));return f.length?f:ALL}return CATS.find(c=>c.id===cat).list};
+function confetti(){const em=["🎉","⭐","🍕","🇮🇹","✨","🍦","🎊"];for(let i=0;i<28;i++){const s=document.createElement("span");s.className="conf";s.textContent=em[i%em.length];s.style.left=Math.random()*100+"vw";s.style.animationDuration=(1.8+Math.random()*1.6)+"s";s.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),4200)}}
+const PRAISE=["Bravissimo! 🎉","Fantastico! 🌟","Che bello! 😍","Perfetto! 🍕","Grande! 💪"];
+const praise=()=>PRAISE[Math.random()*PRAISE.length|0];
+
+// ---------- ROUTER ----------
+const VIEWS=["home","frasi","dizionario","verbi","alfabeto","giochi","grammatica","test","progresso","preferiti"];
+function go(v){if(location.hash.slice(1)===v)route();else location.hash=v}
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
+ $("#topbar").hidden=v==="home";$("#main").style.display=v==="home"?"none":"";
+ if(v==="dizionario"){renderChips();renderWords()}
+ if(v==="progresso")renderProgress();
+ if(v==="verbi")renderVerbs();
+ if(v==="frasi")renderPhrases();
+ if(v==="preferiti")renderFavs();
+ if(v==="home")updateHome();
+ if(v!=="verbi")closeSheet();
+ scrollTo(0,0)}
+addEventListener("hashchange",route);
+$("#backBtn").onclick=()=>go("home");
+
+// ---------- HOME ----------
+$("#subcats").innerHTML=`<button data-cat="all"><span>🌍</span>ყველა სიტყვა</button>`+CATS.map(c=>`<button data-cat="${c.id}"><span>${c.icon}</span>${c.name}</button>`).join("")+`<button data-cat="fav"><span>⭐</span>რჩეული</button>`;
+$("#lexTile").onclick=()=>{const o=$("#subcats").classList.toggle("open");$("#lexTile").setAttribute("aria-expanded",o)};
+$("#subcats").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;curCat=b.dataset.cat;$("#q").value="";go("dizionario")};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+// ---------- DICTIONARY ----------
+let curCat="all";
+function renderChips(){
+ const items=[{id:"all",name:"ყველა",icon:"🌍"},{id:"fav",name:"რჩეული",icon:"⭐"},...CATS];
+ $("#catChips").innerHTML=items.map(c=>`<button class="chip${c.id===curCat?" on":""}" data-c="${c.id}">${c.icon} ${c.name}</button>`).join("");
+ const c=items.find(x=>x.id===curCat);$("#dictTitle").textContent=curCat==="all"?"ლექსიკონი":`${c.icon} ${c.name}`;
+ const on=$("#catChips .on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});
+}
+function renderWords(){
+ const q=$("#q").value.trim().toLowerCase();
+ let list=q?ALL.filter(w=>w.it.toLowerCase().includes(q)||w.ka.includes(q)):curCat==="all"?ALL:curCat==="fav"?ALL.filter(w=>favs.has(w.it)):pool(curCat);
+ $("#count").textContent=`${list.length} სიტყვა`;
+ $("#words").innerHTML=list.length?list.map(wordCard).join("")
+  :`<div class="empty">${curCat==="fav"&&!q?"რჩეული სიტყვები ჯერ არ გაქვს — დააჭირე ☆-ს.":"ვერაფერი მოიძებნა."}</div>`;
+}
+function wordCard(w){return `<div class="card word">${w.e?`<span class="pic">${w.e}</span>`:""}<div class="t"><div class="i it">${esc(w.it)}${w.g?`<span class="g ${w.g}">${w.g==="m"?"მამრ.":"მდედრ."}</span>`:""}</div><div class="k">${esc(w.ka)}</div></div><button class="ib" data-say="${esc(w.it)}" aria-label="წარმოთქმა">🔊</button><button class="ib fav${favs.has(w.it)?" on":""}" data-fav="${esc(w.it)}" aria-label="რჩეული">${favs.has(w.it)?"★":"☆"}</button></div>`}
+function wordClicks(el,after){el.onclick=e=>{const s=e.target.closest("[data-say]");if(s)return speak(s.dataset.say);
+ const f=e.target.closest("[data-fav]");if(f){const k=f.dataset.fav;favs.has(k)?favs.delete(k):(favs.add(k),f.animate&&f.animate([{transform:"scale(1.6)"},{transform:"scale(1)"}],300));store.set("is-fav",[...favs]);setTimeout(after,f.animate?250:0)}}}
+$("#catChips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;curCat=b.dataset.c;$("#q").value="";renderChips();renderWords()};
+$("#q").oninput=renderWords;
+wordClicks($("#words"),renderWords);
+
+// ---------- GAMES ----------
+let game="pics";
+$("#gameTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;game=b.dataset.g;
+ document.querySelectorAll("#gameTabs button").forEach(x=>x.classList.toggle("on",x===b));startGame()};
+function startPics(){
+ const box=$("#gameBox");const P=ALL.filter(w=>w.e);const qs=shuffle(P).slice(0,10);let i=0,score=0;
+ const show=()=>{
+  if(i===qs.length){if(score===qs.length)confetti();box.innerHTML=`<div class="done"><div class="big">${score}/${qs.length}</div><p>${score>=8?praise():"კარგი ცდა! კიდევ ერთხელ?"}</p><button class="btn" id="pAgain">ახალი სურათები</button></div>`;$("#pAgain").onclick=startPics;return}
+  const w=qs[i];const opts=shuffle([w,...shuffle(P.filter(x=>x.it!==w.it&&x.e!==w.e)).slice(0,3)]);
+  box.innerHTML=`<div class="progress"><i style="width:${i/qs.length*100}%"></i></div><div class="gbar"><b>რა არის სურათზე?</b><span class="stat">${i+1}/${qs.length} · ქულა: ${score}</span></div>
+   <div class="bigpic">${w.e}</div><div class="opts">${opts.map(o=>`<button class="tile it" data-o="${esc(o.it)}">${esc(o.it)}</button>`).join("")}</div><div class="fb"></div>`;
+  box.querySelector(".opts").onclick=e=>{const b=e.target.closest(".tile");if(!b||b.disabled)return;
+   box.querySelectorAll(".opts .tile").forEach(x=>{x.disabled=true;if(x.dataset.o===w.it)x.classList.add("ok")});
+   const ok=b.dataset.o===w.it;if(ok)score++;else b.classList.add("bad");addStat("pics",ok,w.it);
+   const fb=box.querySelector(".fb");fb.className="fb "+(ok?"ok":"no");fb.textContent=(ok?praise()+" ":"✗ ")+`${w.it} — ${w.ka}`;speak(w.it);
+   setTimeout(()=>{i++;show()},1400)};
+ };show();
+}
+function startGame(){({pics:startPics,match:startMatch,fill:()=>runFill($("#gameBox"),"fill"),cards:startCards})[game]()}
+
+let mCat="all";
+function startMatch(){
+ const box=$("#gameBox");const words=shuffle(pool(mCat)).slice(0,6);let sel=null,left=words.length,miss=0;
+ box.innerHTML=`<div class="gbar">${catSelect("mCat",mCat)}<span class="stat" id="mStat">შეცდომა: 0</span></div>
+  <p class="hint">დააჭირე იტალიურ სიტყვას, შემდეგ — მის ქართულ თარგმანს.</p>
+  <div class="cols"><div class="col" id="L">${shuffle(words).map(w=>`<button class="tile it" data-k="${esc(w.it)}">${esc(w.it)}</button>`).join("")}</div>
+  <div class="col" id="R">${shuffle(words).map(w=>`<button class="tile" data-k="${esc(w.it)}">${esc(w.ka)}</button>`).join("")}</div></div><div id="mDone"></div>`;
+ $("#mCat").onchange=e=>{mCat=e.target.value;startMatch()};
+ $("#L").onclick=e=>{const t=e.target.closest(".tile");if(!t)return;document.querySelectorAll("#L .tile").forEach(x=>x.classList.remove("sel"));t.classList.add("sel");sel=t;speak(t.dataset.k)};
+ $("#R").onclick=e=>{const t=e.target.closest(".tile");if(!t||!sel)return;
+  if(t.dataset.k===sel.dataset.k){t.classList.add("ok");sel.classList.remove("sel");sel.classList.add("ok");addStat("match",true,sel.dataset.k);sel=null;
+   if(--left===0){if(miss===0)confetti();$("#mDone").innerHTML=`<div class="done"><div class="big">${miss===0?"Perfetto!":"Bravo!"}</div><p>ყველა წყვილი დაკავშირებულია · შეცდომა: ${miss}</p><button class="btn" id="mAgain">ახალი რაუნდი</button></div>`;$("#mAgain").onclick=startMatch}}
+  else{miss++;addStat("match",false);$("#mStat").textContent="შეცდომა: "+miss;t.classList.add("bad");setTimeout(()=>t.classList.remove("bad"),350)}};
+}
+
+function runFill(box,key){
+ const qs=shuffle(FILL).slice(0,10);let i=0,score=0;
+ const show=()=>{
+  if(i===qs.length){if(score===qs.length)confetti();box.innerHTML=`<div class="done"><div class="big">${score}/${qs.length}</div><p>${score>=8?"Eccellente! შესანიშნავია!":score>=5?"კარგია, გააგრძელე!":"სცადე ისევ — გრამატიკის გვერდი დაგეხმარება."}</p><button class="btn" id="fAgain">თავიდან</button></div>`;$("#fAgain").onclick=()=>runFill(box,key);return}
+  const [s,ka,ans,wrong]=qs[i];
+  box.innerHTML=`<div class="progress"><i style="width:${i/qs.length*100}%"></i></div><div class="gbar"><b>კითხვა ${i+1}/${qs.length}</b><span class="stat">ქულა: ${score}</span></div>
+   <div class="sent it">${esc(s).replace("___",'<span class="blank">?</span>')}</div><div class="hint">🇬🇪 ${esc(ka)}</div>
+   <div class="opts">${shuffle([ans,...wrong]).map(o=>`<button class="tile it" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fb"></div>`;
+  box.querySelector(".opts").onclick=e=>{const b=e.target.closest(".tile");if(!b||b.disabled)return;
+   box.querySelectorAll(".opts .tile").forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add("ok")});
+   const ok=b.dataset.o===ans;if(ok)score++;else b.classList.add("bad");addStat(key,ok);
+   box.querySelector(".blank").textContent=ans;const fb=box.querySelector(".fb");fb.className="fb "+(ok?"ok":"no");fb.textContent=ok?"✓ სწორია!":"✗ სწორი პასუხია: "+ans;
+   speak(s.replace("___",ans));setTimeout(()=>{i++;show()},1500)};
+ };show();
+}
+
+let cCat="all";
+function startCards(){
+ const box=$("#gameBox");const deck=shuffle(pool(cCat));let i=0,know=0;
+ const show=()=>{
+  if(i===deck.length||i===15){box.innerHTML=`<div class="done"><div class="big">${know}/${i}</div><p>ამდენი სიტყვა უკვე იცი!</p><button class="btn" id="cAgain">ახალი დასტა</button></div>`;$("#cAgain").onclick=startCards;return}
+  const w=deck[i];
+  box.innerHTML=`<div class="gbar">${catSelect("cCat",cCat)}<span class="stat">${i+1}/${Math.min(15,deck.length)} · ვიცი: ${know}</span></div>
+   <div class="flash" id="fl"><div class="in"><div class="side it">${esc(w.it)}<small>დააჭირე გადასაბრუნებლად</small></div><div class="side bk">${esc(w.ka)}<small class="it">${esc(w.it)}</small></div></div></div>
+   <div class="row"><button class="btn ghost" id="cNo">🔁 ჯერ არ ვიცი</button><button class="btn" id="cYes">✓ ვიცი</button></div>`;
+  $("#cCat").onchange=e=>{cCat=e.target.value;startCards()};
+  $("#fl").onclick=()=>{$("#fl").classList.toggle("flip");speak(w.it)};
+  $("#cYes").onclick=()=>{know++;addStat("cards",true,w.it);i++;show()};
+  $("#cNo").onclick=()=>{addStat("cards",false);i++;show()};
+ };show();
+}
+
+// ---------- TESTS ----------
+let tMode="vocab",tCat="all",tDir="it";
+$("#testTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;tMode=b.dataset.t;
+ document.querySelectorAll("#testTabs button").forEach(x=>x.classList.toggle("on",x===b));startTest()};
+function startTest(){tMode==="vocab"?runVocab():tMode==="verbs"?runVerbTest():tMode==="phr"?runPhrTest():runExam()}
+function runVerbTest(){
+ const qs=shuffle(VERBS).slice(0,10).map(v=>{const c=conj(v);const T=["pres","pass","fut","imf","cond"][Math.random()*5|0];const p=Math.random()*6|0;
+  const ans=c[T][p];const pool=new Set();["pres","pass","fut","imf","cond"].forEach(t=>c[t].forEach(f=>{if(f!==ans)pool.add(f)}));
+  return{type:"vb",v,T,p,ans,opts:shuffle([ans,...shuffle([...pool]).slice(0,3)])}});
+ runQuiz(qs,"verbs",false)}
+function vocabQ(w,p,dir){const others=shuffle((p.length>=4?p:ALL).filter(x=>x.it!==w.it&&x.ka!==w.ka)).slice(0,3);return{type:"v",w,dir,opts:shuffle([w,...others])}}
+function runVocab(){const p=pool(tCat);runQuiz(shuffle(p).slice(0,10).map(w=>vocabQ(w,p,tDir)),"vocab",true)}
+function runExam(){
+ const v=shuffle(ALL).slice(0,10).map((w,i)=>vocabQ(w,ALL,i%2?"ka":"it"));
+ const g=shuffle(FILL).slice(0,5).map(f=>({type:"g",f}));
+ runQuiz(shuffle([...v,...g]),"exam",false)}
+function runQuiz(qs,key,controls){
+ const box=$("#testBox");let i=0,score=0;
+ const show=()=>{
+  if(i===qs.length){const pct=Math.round(score/qs.length*100);
+   if(key==="exam"&&(stats.exam.best===null||pct>stats.exam.best)){stats.exam.best=pct;store.set("is-stats",stats)}
+   if(pct===100)confetti();
+   const grade=pct>=90?"🏆 შესანიშნავი":pct>=70?"👍 კარგი":pct>=50?"🙂 დამაკმაყოფილებელი":"📚 საჭიროა მეტი ვარჯიში";
+   box.innerHTML=`<div class="done"><div class="big">${pct}%</div><p><b>${grade}</b><br>${score} სწორი ${qs.length}-დან</p><button class="btn" id="tAgain">თავიდან</button></div>`;$("#tAgain").onclick=startTest;return}
+  const q=qs[i];let head=`<div class="gbar">${controls?catSelect("tCat",tCat)+`<select id="tDir"><option value="it"${tDir==="it"?" selected":""}>🇮🇹 → 🇬🇪</option><option value="ka"${tDir==="ka"?" selected":""}>🇬🇪 → 🇮🇹</option></select>`:`<b>${key==="verbs"?"ზმნები დროებში":key==="phr"?"ფრაზები":"საერთო გამოცდა"}</b>`}<span class="stat">${i+1}/${qs.length} · ქულა: ${score}</span></div><div class="progress"><i style="width:${i/qs.length*100}%"></i></div>`;
+  let ans,body,sayTxt;
+  if(q.type==="v"){const k=q.dir==="it"?"ka":"it";ans=q.w.it;sayTxt=q.w.it;
+   body=`<p class="hint" style="text-align:center">${q.dir==="it"?"რას ნიშნავს?":"როგორ იქნება იტალიურად?"}</p><div class="qword ${q.dir==="it"?"it":""}">${esc(q.dir==="it"?q.w.it:q.w.ka)}</div>
+    <div class="opts">${q.opts.map(o=>`<button class="tile ${k==="it"?"it":""}" data-o="${esc(o.it)}">${esc(o[k])}</button>`).join("")}</div>`}
+  else if(q.type==="ph"){ans=q.p.it;sayTxt=q.p.it;
+   body=`<p class="hint" style="text-align:center">როგორ იტყვი იტალიურად?</p><div class="qword" style="font-size:24px">${esc(q.p.ka)}</div><div class="opts" style="grid-template-columns:1fr">${q.opts.map(o=>`<button class="tile it" data-o="${esc(o.it)}">${esc(o.it)}</button>`).join("")}</div>`}
+  else if(q.type==="vb"){ans=q.ans;sayTxt=q.ans.replace(/\/[aei]\b/g,"");const TN={pres:"⏺ აწმყო",pass:"⬅️ წარსული (passato prossimo)",fut:"მომავალი ➡️",imf:"🕰️ უსრული წარსული (imperfetto)",cond:"🎩 პირობითი (condizionale)"};
+   body=`<p class="hint" style="text-align:center">აირჩიე სწორი ფორმა</p><div class="qword"><span class="it">${esc(q.v.it)}</span><div style="font-size:16px;color:var(--mute)">${esc(q.v.ka)}</div><div style="font-size:18px;margin-top:6px"><b class="it">${PRON[q.p][0]}</b> (${PRON[q.p][1]}) · ${TN[q.T]}</div></div>
+    <div class="opts">${q.opts.map(o=>`<button class="tile it" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`}
+  else{const [s,ka,a,wr]=q.f;ans=a;sayTxt=s.replace("___",a);
+   body=`<p class="hint">ჩასვი სწორი სიტყვა:</p><div class="sent it">${esc(s).replace("___",'<span class="blank">?</span>')}</div><div class="hint">🇬🇪 ${esc(ka)}</div>
+    <div class="opts">${shuffle([a,...wr]).map(o=>`<button class="tile it" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`}
+  box.innerHTML=head+body+`<div class="fb"></div>`;
+  if(controls){$("#tCat").onchange=e=>{tCat=e.target.value;runVocab()};$("#tDir").onchange=e=>{tDir=e.target.value;runVocab()}}
+  box.querySelector(".opts").onclick=e=>{const b=e.target.closest(".tile");if(!b||b.disabled)return;
+   box.querySelectorAll(".opts .tile").forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add("ok")});
+   const ok=b.dataset.o===ans;if(ok)score++;else b.classList.add("bad");addStat(key,ok,q.type==="v"?q.w.it:null);
+   const bl=box.querySelector(".blank");if(bl)bl.textContent=ans;
+   const fb=box.querySelector(".fb");fb.className="fb "+(ok?"ok":"no");fb.textContent=ok?"✓ სწორია!":q.type==="v"?`✗ ${q.w.it} — ${q.w.ka}`:"✗ სწორი პასუხია: "+ans;
+   speak(sayTxt);setTimeout(()=>{i++;show()},1400)};
+ };show();
+}
+
+// ---------- VERBS: data (inf;georgian;flags)  E=essere I=-isc- p=participle f=future stem r=present ----------
+const VDATA=`essere;ყოფნა;E r=sono,sei,è,siamo,siete,sono f=sar p=stato
+avere;ქონა;r=ho,hai,ha,abbiamo,avete,hanno f=avr
+andare;წასვლა;E r=vado,vai,va,andiamo,andate,vanno f=andr
+fare;კეთება;r=faccio,fai,fa,facciamo,fate,fanno f=far p=fatto
+dare;მიცემა;r=do,dai,dà,diamo,date,danno f=dar
+stare;ყოფნა (დგომა);E r=sto,stai,sta,stiamo,state,stanno f=star
+dire;თქმა;r=dico,dici,dice,diciamo,dite,dicono f=dir p=detto
+venire;მოსვლა;E r=vengo,vieni,viene,veniamo,venite,vengono f=verr p=venuto
+tenere;დაჭერა (შენახვა);r=tengo,tieni,tiene,teniamo,tenete,tengono f=terr
+volere;ნდომა;r=voglio,vuoi,vuole,vogliamo,volete,vogliono f=vorr
+potere;შეძლება;r=posso,puoi,può,possiamo,potete,possono f=potr
+dovere;ვალდებულება (უნდა);r=devo,devi,deve,dobbiamo,dovete,devono f=dovr
+sapere;ცოდნა;r=so,sai,sa,sappiamo,sapete,sanno f=sapr
+bere;დალევა;r=bevo,bevi,beve,beviamo,bevete,bevono f=berr p=bevuto
+uscire;გასვლა;E r=esco,esci,esce,usciamo,uscite,escono
+rimanere;დარჩენა;E r=rimango,rimani,rimane,rimaniamo,rimanete,rimangono f=rimarr p=rimasto
+salire;ასვლა;E r=salgo,sali,sale,saliamo,salite,salgono
+morire;სიკვდილი;E r=muoio,muori,muore,moriamo,morite,muoiono p=morto
+piacere;მოწონება;E r=piaccio,piaci,piace,piacciamo,piacete,piacciono p=piaciuto
+dispiacere;წყენა, სინანული;E r=dispiaccio,dispiaci,dispiace,dispiacciamo,dispiacete,dispiacciono p=dispiaciuto
+tacere;დუმილი;r=taccio,taci,tace,tacciamo,tacete,tacciono p=taciuto
+scegliere;არჩევა;r=scelgo,scegli,sceglie,scegliamo,scegliete,scelgono p=scelto
+togliere;მოხსნა;r=tolgo,togli,toglie,togliamo,togliete,tolgono p=tolto
+cogliere;მოკრეფა;r=colgo,cogli,coglie,cogliamo,cogliete,colgono p=colto
+raccogliere;შეგროვება;r=raccolgo,raccogli,raccoglie,raccogliamo,raccogliete,raccolgono p=raccolto
+sciogliere;გალღობა;r=sciolgo,sciogli,scioglie,sciogliamo,sciogliete,sciolgono p=sciolto
+spegnere;ჩაქრობა;r=spengo,spegni,spegne,spegniamo,spegnete,spengono p=spento
+mantenere;შენარჩუნება;r=mantengo,mantieni,mantiene,manteniamo,mantenete,mantengono f=manterr
+ottenere;მოპოვება;r=ottengo,ottieni,ottiene,otteniamo,ottenete,ottengono f=otterr
+sostenere;მხარდაჭერა;r=sostengo,sostieni,sostiene,sosteniamo,sostenete,sostengono f=sosterr
+contenere;შეცველობა;r=contengo,contieni,contiene,conteniamo,contenete,contengono f=conterr
+appartenere;კუთვნილება;E r=appartengo,appartieni,appartiene,apparteniamo,appartenete,appartengono f=apparterr
+valere;ღირებულება (ღირს);E r=valgo,vali,vale,valiamo,valete,valgono f=varr p=valso
+porre;დადება (დასმა);r=pongo,poni,pone,poniamo,ponete,pongono f=porr p=posto
+proporre;შეთავაზება;r=propongo,proponi,propone,proponiamo,proponete,propongono f=proporr p=proposto
+comporre;შედგენა;r=compongo,componi,compone,componiamo,componete,compongono f=comporr p=composto
+esporre;გამოფენა;r=espongo,esponi,espone,esponiamo,esponete,espongono f=esporr p=esposto
+supporre;ვარაუდი;r=suppongo,supponi,suppone,supponiamo,supponete,suppongono f=supporr p=supposto
+imporre;დაკისრება;r=impongo,imponi,impone,imponiamo,imponete,impongono f=imporr p=imposto
+tradurre;თარგმნა;r=traduco,traduci,traduce,traduciamo,traducete,traducono f=tradurr p=tradotto
+produrre;წარმოება;r=produco,produci,produce,produciamo,producete,producono f=produrr p=prodotto
+condurre;წაყვანა (ხელმძღვანელობა);r=conduco,conduci,conduce,conduciamo,conducete,conducono f=condurr p=condotto
+ridurre;შემცირება;r=riduco,riduci,riduce,riduciamo,riducete,riducono f=ridurr p=ridotto
+introdurre;შემოღება;r=introduco,introduci,introduce,introduciamo,introducete,introducono f=introdurr p=introdotto
+svenire;გულის წასვლა;E r=svengo,svieni,sviene,sveniamo,svenite,svengono f=sverr p=svenuto
+apparire;გამოჩენა;E r=appaio,appari,appare,appariamo,apparite,appaiono p=apparso
+sedersi;დაჯდომა;r=siedo,siedi,siede,sediamo,sedete,siedono
+parlare;ლაპარაკი
+mangiare;ჭამა
+lavorare;მუშაობა
+abitare;ცხოვრება (ბინადრობა)
+amare;სიყვარული
+aiutare;დახმარება
+ascoltare;მოსმენა
+aspettare;ლოდინი
+ballare;ცეკვა
+cantare;სიმღერა
+camminare;სიარული
+cercare;ძებნა
+comprare;ყიდვა
+cucinare;საჭმლის მომზადება
+domandare;შეკითხვა
+entrare;შესვლა;E
+guardare;ყურება
+imparare;სწავლა
+insegnare;სწავლება
+lavare;რეცხვა
+pagare;გადახდა
+pensare;ფიქრი
+portare;მოტანა
+provare;ცდა
+studiare;მეცადინეობა
+telefonare;დარეკვა
+tornare;დაბრუნება;E
+trovare;პოვნა
+viaggiare;მოგზაურობა
+arrivare;ჩამოსვლა;E
+chiamare;დაძახება
+cominciare;დაწყება
+continuare;გაგრძელება
+dimenticare;დავიწყება
+giocare;თამაში
+guidare;მანქანის ტარება
+incontrare;შეხვედრა
+lasciare;დატოვება
+mandare;გაგზავნა
+nuotare;ცურვა
+ordinare;შეკვეთა
+parcheggiare;დაპარკინგება
+passare;გავლა
+prenotare;დაჯავშნა
+preparare;მომზადება
+raccontare;მოყოლა
+ricordare;გახსენება
+riposare;დასვენება
+saltare;ხტომა
+sbagliare;შეცდომის დაშვება
+sperare;იმედოვნება
+spiegare;ახსნა
+suonare;დაკვრა
+tagliare;ჭრა
+toccare;შეხება
+usare;გამოყენება
+visitare;მონახულება
+volare;ფრენა
+accompagnare;გაცილება
+affittare;ქირით აღება
+accettare;დათანხმება
+alzare;აწევა
+annullare;გაუქმება
+apprezzare;დაფასება
+arrabbiarsi;გაბრაზება
+asciugare;გაშრობა
+attraversare;გადაკვეთა
+baciare;კოცნა
+bussare;კაკუნი
+cambiare;შეცვლა
+capitare;მოხდენა;E
+cenare;ვახშმობა
+controllare;შემოწმება
+costare;ღირებულება (ფასი);E
+creare;შექმნა
+decorare;მორთვა
+desiderare;სურვილი
+diventare;გახდომა (გადაქცევა);E
+disegnare;ხატვა
+durare;ხანგრძლივობა;E
+evitare;თავის არიდება
+festeggiare;აღნიშვნა (ზეიმი)
+firmare;ხელმოწერა
+fumare;მოწევა
+gettare;გადაგდება
+girare;მოტრიალება
+gridare;ყვირილი
+gustare;გემოს სიამოვნება
+immaginare;წარმოდგენა
+indicare;მითითება
+informare;ინფორმირება
+invitare;მოწვევა
+lamentarsi;წუწუნი
+lavarsi;დაბანა
+legare;შეკვრა
+litigare;ჩხუბი
+mancare;ნაკლებობა (აკლია);E
+meritare;დამსახურება
+misurare;გაზომვა
+mostrare;ჩვენება
+notare;შემჩნევა
+occupare;დაკავება
+odiare;სიძულვილი
+organizzare;ორგანიზება
+osservare;დაკვირვება
+pettinarsi;დავარცხნა
+piantare;დარგვა
+pranzare;სადილობა
+pregare;ლოცვა
+presentare;წარდგენა
+prestare;სესხად მიცემა
+rappresentare;წარმოდგენა (რეპრეზენტაცია)
+regalare;საჩუქრის მიცემა
+respirare;სუნთქვა
+restare;დარჩენა;E
+riparare;შეკეთება
+risparmiare;დაზოგვა
+rubare;მოპარვა
+salutare;მისალმება
+salvare;გადარჩენა
+scherzare;ხუმრობა
+scusare;პატიება
+sembrare;მოჩვენება (ჩანს);E
+sognare;ოცნება, სიზმრის ნახვა
+sistemare;მოწესრიგება
+sposarsi;დაქორწინება
+sprecare;ფლანგვა
+svegliarsi;გაღვიძება
+tirare;გაწევა
+tremare;კანკალი
+urlare;ღრიალი
+vietare;აკრძალვა
+votare;ხმის მიცემა
+abbracciare;ჩახუტება
+addormentarsi;ჩაძინება
+allenarsi;ვარჯიში
+amministrare;ადმინისტრირება
+analizzare;გაანალიზება
+annoiarsi;მოწყენა
+apparecchiare;სუფრის გაშლა
+approvare;მოწონება (დამტკიცება)
+arrestare;დაპატიმრება
+assaggiare;გასინჯვა (გემოს)
+attaccare;მიმაგრება
+avvicinarsi;მიახლოება
+bagnare;დასველება
+bloccare;დაბლოკვა
+bruciare;დაწვა
+calcolare;გამოთვლა
+calmarsi;დამშვიდება
+caricare;დატვირთვა (დამუხტვა)
+celebrare;ზეიმით აღნიშვნა
+chiacchierare;ჭორაობა, ბაასი
+collegare;დაკავშირება
+colorare;გაფერადება
+comunicare;კომუნიკაცია
+confermare;დადასტურება
+confrontare;შედარება
+consigliare;რჩევა
+contare;თვლა
+copiare;კოპირება
+criticare;გაკრიტიკება
+curare;მკურნალობა, მოვლა
+dimostrare;დამტკიცება (ჩვენება)
+disturbare;შეწუხება
+dubitare;ეჭვის შეტანა
+elencare;ჩამოთვლა
+esagerare;გაზვიადება
+esplorare;კვლევა (დათვალიერება)
+fermare;გაჩერება
+fidarsi;ნდობა
+fissare;დამაგრება, დანიშვნა
+frequentare;დასწრება
+funzionare;მუშაობა (მოწყობილობის)
+guadagnare;ფულის შოვნა
+ignorare;იგნორირება
+imitare;მიბაძვა
+impegnarsi;ძალისხმევა
+incoraggiare;გამხნევება
+iniziare;დაწყება
+innamorarsi;შეყვარება
+inventare;გამოგონება
+lanciare;სროლა
+liberare;გათავისუფლება
+limitare;შეზღუდვა
+mescolare;არევა (მორევა)
+migliorare;გაუმჯობესება
+modificare;მოდიფიცირება
+negare;უარყოფა
+nominare;დასახელება
+operare;ოპერირება
+pesare;აწონვა
+pescare;თევზაობა
+piegare;დაკეცვა
+posare;დადება
+praticare;პრაქტიკა
+programmare;დაგეგმვა
+pubblicare;გამოქვეყნება
+rallentare;შენელება
+realizzare;განხორციელება
+recitare;როლის თამაში
+registrare;ჩაწერა
+rifiutare;უარის თქმა
+ringraziare;მადლობის თქმა
+rinunciare;ხელის აღება
+riscaldare;გათბობა
+rispettare;პატივისცემა
+sbrigarsi;აჩქარება
+scaricare;ჩამოტვირთვა
+scappare;გაქცევა;E
+scivolare;გასრიალება;E
+segnare;აღნიშვნა (გოლის გატანა)
+separare;განცალკევება
+soffiare;ბერვა
+sopportare;მოთმენა
+sorpassare;გასწრება
+spostare;გადაადგილება
+stampare;დაბეჭდვა
+stancarsi;დაღლა
+superare;გადალახვა
+svegliare;გაღვიძება (სხვისი)
+tardare;დაგვიანება
+tentare;მცდელობა
+trasportare;გადაზიდვა
+truccarsi;მაკიაჟის გაკეთება
+valutare;შეფასება
+vendicarsi;შურისძიება
+noleggiare;ქირაობა
+riciclare;გადამუშავება
+scattare;ფოტოს გადაღება
+abituarsi;შეჩვევა
+aumentare;გაზრდა
+avvisare;გაფრთხილება
+cacciare;ნადირობა
+dichiarare;გამოცხადება
+educare;აღზრდა
+emigrare;ემიგრაცია;E
+fotografare;ფოტოგრაფირება
+invecchiare;დაბერება;E
+leggere;კითხვა;p=letto
+scrivere;წერა;p=scritto
+prendere;აღება;p=preso
+mettere;დადება;p=messo
+chiudere;დახურვა;p=chiuso
+decidere;გადაწყვეტა;p=deciso
+rispondere;პასუხის გაცემა;p=risposto
+chiedere;თხოვნა, კითხვა;p=chiesto
+perdere;დაკარგვა;p=perso
+correre;სირბილი;p=corso
+ridere;სიცილი;p=riso
+piangere;ტირილი;p=pianto
+spingere;ბიძგება;p=spinto
+accendere;ანთება (ჩართვა);p=acceso
+spendere;ხარჯვა;p=speso
+scendere;ჩასვლა;E p=sceso
+vendere;გაყიდვა
+credere;დაჯერება
+ripetere;გამეორება
+ricevere;მიღება
+vivere;ცხოვრება;f=vivr p=vissuto
+vedere;ხედვა;f=vedr p=visto
+cadere;დაცემა;E f=cadr
+conoscere;გაცნობა, ცოდნა;p=conosciuto
+crescere;ზრდა;E p=cresciuto
+nascere;დაბადება;E p=nato
+rompere;გატეხვა;p=rotto
+muovere;მოძრაობა;p=mosso
+risolvere;გადაჭრა;p=risolto
+dividere;გაყოფა;p=diviso
+difendere;დაცვა;p=difeso
+dipingere;ხატვა (საღებავით);p=dipinto
+discutere;განხილვა;p=discusso
+esprimere;გამოხატვა;p=espresso
+nascondere;დამალვა;p=nascosto
+succedere;მოხდენა (შემთხვევა);E p=successo
+sorridere;ღიმილი;p=sorriso
+raggiungere;მიღწევა;p=raggiunto
+promettere;დაპირება;p=promesso
+permettere;ნების დართვა;p=permesso
+smettere;შეწყვეტა;p=smesso
+scommettere;ფსონის დადება;p=scommesso
+trasmettere;გადაცემა;p=trasmesso
+ammettere;აღიარება;p=ammesso
+includere;ჩართვა;p=incluso
+concludere;დასკვნა, დასრულება;p=concluso
+distruggere;განადგურება;p=distrutto
+proteggere;დაცვა (ფარვა);p=protetto
+correggere;გასწორება;p=corretto
+dirigere;ხელმძღვანელობა;p=diretto
+eleggere;არჩევა (ხმით);p=eletto
+friggere;შეწვა;p=fritto
+cuocere;მოხარშვა;p=cotto
+assumere;სამსახურში აყვანა;p=assunto
+attendere;მოლოდინი;p=atteso
+comprendere;გაგება (მოცვა);p=compreso
+dipendere;დამოკიდებულება;E p=dipeso
+offendere;წყენინება;p=offeso
+rendere;დაბრუნება (გახდენა);p=reso
+appendere;ჩამოკიდება;p=appeso
+sospendere;შეჩერება;p=sospeso
+stringere;მოჭერა;p=stretto
+mordere;კბენა;p=morso
+aggiungere;დამატება;p=aggiunto
+vincere;მოგება;p=vinto
+convincere;დარწმუნება;p=convinto
+condividere;გაზიარება;p=condiviso
+persuadere;დაყოლიება;p=persuaso
+esistere;არსებობა;E p=esistito
+resistere;წინააღმდეგობის გაწევა;p=resistito
+insistere;დაჟინება;p=insistito
+assistere;დასწრება (დახმარება);p=assistito
+battere;დარტყმა
+cedere;დათმობა
+temere;შიში
+godere;ტკბობა;f=godr
+riflettere;დაფიქრება;p=riflettuto
+accorgersi;შემჩნევა;p=accorto
+iscriversi;დარეგისტრირება;p=iscritto
+descrivere;აღწერა;p=descritto
+sorprendere;გაოცება;p=sorpreso
+riprendere;განახლება;p=ripreso
+apprendere;შესწავლა;p=appreso
+fingere;თავის მოჩვენება;p=finto
+prevedere;წინასწარ განჭვრეტა;f=prevedr p=previsto
+rivedere;ხელახლა ნახვა;f=rivedr p=rivisto
+riconoscere;ცნობა;p=riconosciuto
+percorrere;მანძილის გავლა;p=percorso
+trascorrere;დროის გატარება;p=trascorso
+pretendere;მოთხოვნა;p=preteso
+diffondere;გავრცელება;p=diffuso
+confondere;დაბნევა;p=confuso
+mettersi;ჩაცმა (დაწყება);p=messo
+perdersi;დაკარგვა (გზის);p=perso
+chiedersi;საკუთარი თავის კითხვა;p=chiesto
+dormire;ძილი
+partire;გამგზავრება;E
+sentire;გაგონება, გრძნობა
+aprire;გაღება;p=aperto
+offrire;შეთავაზება (გამასპინძლება);p=offerto
+servire;მომსახურება
+seguire;მიყოლა
+soffrire;ტანჯვა;p=sofferto
+vestirsi;ჩაცმა
+coprire;დაფარვა;p=coperto
+scoprire;აღმოჩენა;p=scoperto
+fuggire;გაქცევა (გარბენა);E
+bollire;დუღილი
+divertirsi;გართობა
+consentire;ნებართვა
+investire;ინვესტირება
+mentire;ტყუილი
+pentirsi;მონანიება
+riaprire;ხელახლა გაღება;p=riaperto
+ripartire;ხელახლა გამგზავრება;E
+riempire;შევსება
+sentirsi;თავის გრძნობა
+capire;გაგება;I
+finire;დამთავრება;I
+preferire;მჯობინება;I
+pulire;დასუფთავება;I
+spedire;ფოსტით გაგზავნა;I
+costruire;აშენება;I
+colpire;დარტყმა (დაზიანება);I
+gestire;მართვა;I
+guarire;განკურნება;I E
+impedire;ხელის შეშლა;I
+inserire;ჩასმა;I
+obbedire;დამორჩილება;I
+punire;დასჯა;I
+reagire;რეაგირება;I
+restituire;უკან დაბრუნება;I
+sparire;გაქრობა;I E
+suggerire;რჩევა (კარნახი);I
+tradire;ღალატი;I
+unire;გაერთიანება;I
+fornire;მიწოდება;I
+garantire;გარანტირება;I
+chiarire;გარკვევა;I
+definire;განსაზღვრა;I
+diminuire;შემცირება (კლება);I
+distribuire;დარიგება;I
+favorire;ხელშეწყობა;I
+ferire;დაჭრა;I
+istruire;განათლების მიცემა;I
+sostituire;ჩანაცვლება;I
+stabilire;დადგენა;I
+trasferire;გადაყვანა;I
+arricchire;გამდიდრება;I
+dimagrire;წონაში დაკლება;I E
+ingrandire;გადიდება;I
+impazzire;გაგიჟება;I E
+arrossire;გაწითლება;I E
+abolire;გაუქმება (კანონის);I
+approfondire;გაღრმავება;I
+attribuire;მიკუთვნება;I
+contribuire;წვლილის შეტანა;I
+fiorire;აყვავება;I E
+demolire;დანგრევა;I
+esaurire;ამოწურვა;I
+condire;შეზავება;I
+digerire;მონელება;I
+agire;მოქმედება;I
+fallire;წარუმატებლობა;I
+influire;გავლენის მოხდენა;I
+interferire;ჩარევა;I
+smarrire;დაკარგვა (შემთხვევით);I
+svanire;თანდათან გაქრობა;I E
+zittire;გაჩუმება;I
+impallidire;გაფითრება;I E
+ubbidire;მორჩილება;I
+partorire;მშობიარობა;I
+custodire;შენახვა (დაცვა);I
+nutrire;კვება;
+sciare;თხილამურებით სრიალი;r=scio,scii,scia,sciamo,sciate,sciano f=scier
+inviare;გაგზავნა (ელფოსტით);r=invio,invii,invia,inviamo,inviate,inviano
+accadere;მოხდენა;E f=accadr
+aggiustare;შეკეთება (გასწორება)
+allontanarsi;დაშორება
+annunciare;გამოცხადება (ანონსი)
+arredare;მოწყობა (ავეჯით)
+assicurare;დაზღვევა, დარწმუნება
+atterrare;დაფრენა;E
+avanzare;წინსვლა
+bastare;საკმარისობა (კმარა);E
+cancellare;წაშლა
+classificare;კლასიფიცირება
+coltivare;მოყვანა (კულტივირება)
+compilare;შევსება (ფორმის)
+completare;დასრულება (შევსება)
+consegnare;ჩაბარება (მიწოდება)
+conservare;შენახვა
+consumare;მოხმარება
+contattare;დაკავშირება (კონტაქტი)
+dedicare;მიძღვნა
+depositare;შეტანა (დეპოზიტი)
+digitare;აკრეფა
+dimenticarsi;დავიწყება (საკუთარი)
+divorziare;განქორწინება
+documentare;დოკუმენტირება
+domandarsi;საკუთარი თავისთვის კითხვა
+eliminare;აღმოფხვრა
+entusiasmare;აღფრთოვანება
+esercitare;ვარჯიში (პრაქტიკა)
+gonfiare;გაბერვა
+illuminare;განათება
+indossare;ჩაცმა (ტარება)
+ingrassare;გასუქება;E
+inquinare;დაბინძურება
+insultare;შეურაცხყოფა
+interessare;დაინტერესება
+macchiare;დასვრა
+masticare;ღეჭვა
+memorizzare;დამახსოვრება
+occuparsi;ზრუნვა (დაკავება)
+pattinare;ციგურაობა
+perdonare;პატიება (მიტევება)
+pettinare;ვარცხნა
+pianificare;დაგეგმვა
+pitturare;შეღებვა
+preoccuparsi;ღელვა
+prelevare;ფულის გამოტანა
+rilassarsi;მოდუნება (დასვენება)
+riposarsi;დასვენება
+ritirare;გამოტანა (წაღება)
+scaldare;გათბობა (შეთბობა)
+scusarsi;ბოდიშის მოხდა
+sollevare;აწევა (მძიმისა)
+spazzolare;გაწმენდა (ჯაგრისით)
+stirare;დაუთოება
+sudare;ოფლიანობა
+tagliarsi;გაჭრა (თავის)
+tossire;ხველება
+trovarsi;ყოფნა (აღმოჩენა)
+vergognarsi;შერცხვენა`;
+const PRON=[["io","მე"],["tu","შენ"],["lui/lei","ის"],["noi","ჩვენ"],["voi","თქვენ"],["loro","ისინი"]];
+const VERBS=[];
+VDATA.split("\n").forEach(l=>{const [it,ka,fl=""]=l.split(";");if(!ka||fl==="skip")return;
+ const v={it,ka,E:false,I:false};fl.split(" ").forEach(t=>{if(t==="E")v.E=true;else if(t==="I")v.I=true;else if(t.startsWith("p="))v.p=t.slice(2);else if(t.startsWith("f="))v.f=t.slice(2);else if(t.startsWith("r="))v.r=t.slice(2).split(",")});
+ v.refl=/rsi$/.test(it);v.irr=!!(v.r||v.f||v.p);if(v.refl)v.E=true;VERBS.push(v)});
+const REFL=["mi","ti","si","ci","vi","si"],AVE=["ho","hai","ha","abbiamo","avete","hanno"],ESS=["sono","sei","è","siamo","siete","sono"];
+function conj(v){
+ if(v._c)return v._c;
+ const base=v.refl?v.it.slice(0,-3)+"re":v.it, grp=base.slice(-3), stem=base.slice(0,-3);
+ const add=(s,e)=>{if(e[0]==="i"&&/i$/.test(s))e=e.slice(1);else if(e[0]==="i"&&/[cg]$/.test(s)&&grp==="are")s+="h";return s+e};
+ let pres=v.r||(grp==="are"?["o","i","a","iamo","ate","ano"]:grp==="ere"?["o","i","e","iamo","ete","ono"]:v.I?["isco","isci","isce","iamo","ite","iscono"]:["o","i","e","iamo","ite","ono"]).map(e=>v.r?e:add(stem,e));
+ if(v.r)pres=v.r;
+ let fs=v.f;if(!fs){if(grp==="are"){let s=stem;if(/[cg]i$/.test(s))s=s.slice(0,-1);else if(/[cg]$/.test(s))s+="h";fs=s+"er"}else fs=stem+(grp==="ere"?"er":"ir")}
+ const fut=["ò","ai","à","emo","ete","anno"].map(e=>fs+e);
+ const pp=v.p||stem+(grp==="are"?"ato":grp==="ere"?"uto":"ito");
+ const ppS=v.E?pp.slice(0,-1)+"o/a":pp, ppP=v.E?pp.slice(0,-1)+"i/e":pp;
+ const pass=(v.E?ESS:AVE).map((a,i)=>a+" "+(v.E&&i>=3?ppP:ppS));
+ const R=v.refl?(arr=>arr.map((f,i)=>REFL[i]+" "+f)):(a=>a);
+
+ let imf;
+ if(v.it==="essere")imf=["ero","eri","era","eravamo","eravate","erano"];
+ else{const OV={fare:"fac",dire:"dic",bere:"bev"};let ist=stem,ig=grp;
+  if(OV[v.it]){ist=OV[v.it];ig="ere"}else if(/porre$/.test(v.it)){ist=v.it.slice(0,-5)+"pon";ig="ere"}else if(/durre$/.test(v.it)){ist=v.it.slice(0,-5)+"duc";ig="ere"}
+  const vv={are:"a",ere:"e",ire:"i"}[ig]||"e";imf=["o","i","a","amo","ate","ano"].map(e=>ist+vv+"v"+e)}
+ const cond=["ei","esti","ebbe","emmo","este","ebbero"].map(e=>fs+e);
+ const IM={essere:["sii","sia","siamo","siate"],avere:["abbi","abbia","abbiamo","abbiate"],andare:["va'","vada","andiamo","andate"],fare:["fa'","faccia","facciamo","fate"],dare:["da'","dia","diamo","date"],stare:["sta'","stia","stiamo","state"],dire:["di'","dica","diciamo","dite"],sapere:["sappi","sappia","sappiamo","sappiate"],volere:["vogli","voglia","vogliamo","vogliate"],potere:["—","—","—","—"],dovere:["—","—","—","—"]};
+ let ipt;if(IM[v.it])ipt=IM[v.it];else{const lei=(grp==="are"&&!v.r)?pres[1]:pres[0].slice(0,-1)+"a";ipt=[grp==="are"?pres[2]:pres[1],lei,pres[3],pres[4]]}
+ if(v.refl)ipt=[ipt[0]+"ti","si "+ipt[1],ipt[2]+"ci",ipt[3]+"vi"];
+ return v._c={pres:R(pres),pass:R(pass),fut:R(fut),imf:R(imf),cond:R(cond),ipt,pp};
+}
+
+// ---------- VERBS VIEW ----------
+let vFilter="all",vShown=60;
+function vMatches(){const q=$("#vq").value.trim().toLowerCase();
+ return VERBS.filter(v=>(vFilter==="all"||(vFilter==="irr"?v.irr:vFilter==="refl"?v.refl:vFilter==="fav"?favV.has(v.it):(!v.refl&&v.it.endsWith(vFilter))))&&(!q||v.it.includes(q)||v.ka.includes(q)))}
+const vRow=v=>`<div class="vrow" data-v="${esc(v.it)}"><div class="t"><b>${esc(v.it)}</b>${v.irr?'<span class="irr">არაწეს.</span>':""}<small>${esc(v.ka)}</small></div><button class="ib fav${favV.has(v.it)?" on":""}" data-fv="${esc(v.it)}" aria-label="რჩეული">${favV.has(v.it)?"★":"☆"}</button></div>`;
+function renderVerbs(){
+ const F=[["all","🌍 ყველა"],["fav","⭐ რჩეული"],["are","-are"],["ere","-ere"],["ire","-ire"],["irr","⚡ არაწესიერი"],["refl","🔁 უკუქცევითი (-rsi)"]];
+ $("#vChips").innerHTML=F.map(([k,n])=>`<button class="chip${k===vFilter?" on":""}" data-f="${k}">${n}</button>`).join("");
+ const list=vMatches();$("#vCount").textContent=`${list.length} ზმნა (სულ ${VERBS.length})`;
+ $("#vList").innerHTML=list.length?list.slice(0,vShown).map(vRow).join(""):`<div class="empty">${vFilter==="fav"?"რჩეული ზმნები ჯერ არ გაქვს — დააჭირე ☆-ს.":"ვერაფერი მოიძებნა."}</div>`;
+ $("#vMore").style.display=list.length>vShown?"":"none";
+}
+$("#vChips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;vFilter=b.dataset.f;vShown=60;renderVerbs()};
+$("#vq").oninput=()=>{vShown=60;renderVerbs()};
+$("#vMore").onclick=()=>{vShown+=80;renderVerbs()};
+function toggleFavV(k){favV.has(k)?favV.delete(k):favV.add(k);store.set("is-favv",[...favV])}
+function verbListClicks(el,after){el.onclick=e=>{const f=e.target.closest("[data-fv]");if(f){e.stopPropagation();toggleFavV(f.dataset.fv);after();return}
+ const r=e.target.closest("[data-v]");if(r)openVerb(VERBS.find(v=>v.it===r.dataset.v))}}
+verbListClicks($("#vList"),renderVerbs);
+const TENSES=[["pass","⬅️ წარსული","Passato prossimo","p"],["imf","🕰️ უსრული წარსული","Imperfetto","p"],["pres","⏺ აწმყო","Presente","n"],["fut","მომავალი ➡️","Futuro semplice","f"],["cond","🎩 პირობითი","Condizionale","c"],["ipt","📣 ბრძანებითი","Imperativo","i"]];
+const IPR=[["tu","შენ"],["Lei","თქვენ (თავაზ.)"],["noi","ჩვენ"],["voi","თქვენ"]];
+let vTab="pres";
+function openVerb(v){const c=conj(v);const T=TENSES.find(t=>t[0]===vTab)||TENSES[2];const arr=c[T[0]];const P=T[0]==="ipt"?IPR:PRON;
+ const rows=arr.map((f,i)=>`<tr><td class="pr"><span class="it">${P[i][0]}</span> · ${P[i][1]}</td><td class="fm">${esc(f)}</td><td><button class="ib" data-say="${esc((T[0]==="ipt"?"":P[i][0].split("/")[0]+" ")+f.replace(/\/[aei]\b/g,""))}">🔊</button></td></tr>`).join("");
+ $("#sheetBox").innerHTML=`<div class="shead"><div><h3>${esc(v.it)}</h3><div class="k">${esc(v.ka)}${v.irr?' · <span class="irr">არაწესიერი</span>':""}${v.refl?' · უკუქცევითი':""}</div></div>
+  <button class="ib" data-say="${esc(v.it)}">🔊</button><button class="ib fav${favV.has(v.it)?" on":""}" id="sFav">${favV.has(v.it)?"★":"☆"}</button><button class="x" id="sX" aria-label="დახურვა">✕</button></div>
+  <div class="chips" id="tTabs">${TENSES.map(t=>`<button class="chip${t[0]===T[0]?" on":""}" data-t="${t[0]}">${t[1]}</button>`).join("")}</div>
+  <div class="card tense ${T[3]}"><h4>${T[1]} · <span class="it">${T[2]}</span></h4><table>${rows}</table></div>
+  <p class="lead" style="font-size:13px;margin-top:12px">დამხმარე ზმნა: <b class="it">${v.E?"essere":"avere"}</b> · მიმღეობა: <b class="it">${esc(c.pp)}</b>${v.E?" (ეთანხმება სქესსა და რიცხვში: -o/-a, -i/-e)":""}</p>`;
+ $("#sheet").classList.add("on");
+ $("#sX").onclick=closeSheet;$("#sFav").onclick=()=>{toggleFavV(v.it);openVerb(v);renderVerbs()};
+ $("#tTabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b){vTab=b.dataset.t;openVerb(v)}};
+ $("#sheetBox").querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say));
+}
+function closeSheet(){$("#sheet").classList.remove("on")}
+$("#sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet()};
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+
+// ---------- ALPHABET ----------
+const ABC=[["A","a","ა","ა","ape","🐝","ფუტკარი"],["B","bi","ბი","ბ","banana","🍌","ბანანი"],["C","ci","ჩი","კ / ჩ (e, i-ს წინ)","cane","🐕","ძაღლი"],["D","di","დი","დ","dente","🦷","კბილი"],["E","e","ე","ე","elefante","🐘","სპილო"],["F","effe","ეფე","ფ","fragola","🍓","მარწყვი"],["G","gi","ჯი","გ / ჯ (e, i-ს წინ)","gatto","🐈","კატა"],["H","acca","აკა","არ იკითხება","hotel","🏨","სასტუმრო"],["I","i","ი","ი","isola","🏝️","კუნძული"],["L","elle","ელე","ლ","luna","🌙","მთვარე"],["M","emme","ემე","მ","mela","🍎","ვაშლი"],["N","enne","ენე","ნ","nave","🚢","გემი"],["O","o","ო","ო","orso","🐻","დათვი"],["P","pi","პი","პ","pizza","🍕","პიცა"],["Q","cu","კუ","კ (qu = კვ)","quadro","🖼️","ნახატი"],["R","erre","ერე","რ","rosa","🌹","ვარდი"],["S","esse","ესე","ს / ზ","sole","☀️","მზე"],["T","ti","ტი","ტ","treno","🚆","მატარებელი"],["U","u","უ","უ","uva","🍇","ყურძენი"],["V","vu","ვუ","ვ","vino","🍷","ღვინო"],["Z","zeta","ძეტა","ც / ძ","zebra","🦓","ზებრა"]];
+const ABCF=[["J","i lunga","ი ლუნგა","ჯ / ი","jeans","👖","ჯინსი"],["K","cappa","კაპა","კ","koala","🐨","კოალა"],["W","doppia vu","დოპია ვუ","ვ / უ","web","🌐","ვები"],["X","ics","იქს","ქს","xilofono","🎶","ქსილოფონი"],["Y","ipsilon","იფსილონ","ი","yogurt","🥣","იოგურტი"]];
+const NAMES={};[...ABC,...ABCF].forEach(a=>NAMES[a[0]]=a[1]);
+$("#abc").innerHTML=[...ABC.map(a=>[a,""]),...ABCF.map(a=>[a,"foreign"])].map(([a,f])=>`<button class="letter ${f}" data-say="${a[1]}"><div class="L">${a[0]}<span>${a[0].toLowerCase()}</span></div><div class="nm it">${a[1]} <i>(${a[2]})</i></div><div class="snd">ბგერა: ${a[3]}</div><div class="ex"><span class="e">${a[5]}</span><b class="it">${a[4]}</b> — ${a[6]}</div></button>`).join("");
+$("#abc").onclick=e=>{const b=e.target.closest("[data-say]");if(b){speak(b.dataset.say);b.animate&&b.animate([{transform:"rotate(-4deg) scale(1.05)"},{transform:"none"}],350)}};
+$("#spellIn").oninput=e=>{const s=e.target.value.toUpperCase().replace(/[^A-Z]/g,"");$("#spellOut").innerHTML=[...s].map(ch=>`<span>${ch} — ${NAMES[ch]}</span>`).join("")};
+$("#spellIn").onchange=e=>{const s=e.target.value.toUpperCase().replace(/[^A-Z]/g,"");if(s)speak([...s].map(c=>NAMES[c]).join(", "))};
+
+// ---------- FAVORITES ----------
+function renderFavs(){
+ $("#favPhrases").innerHTML=favP.size?PH.filter(p=>favP.has(p.it)).map(phCard).join(""):`<div class="empty">ჯერ არცერთი ფრაზა.</div>`;
+ const fw=ALL.filter(w=>favs.has(w.it));const fv=VERBS.filter(v=>favV.has(v.it));
+ $("#favWords").innerHTML=fw.length?fw.map(wordCard).join(""):`<div class="empty">ჯერ არცერთი სიტყვა — ლექსიკონში დააჭირე ☆-ს.</div>`;
+ $("#favVerbs").innerHTML=fv.length?fv.map(vRow).join(""):`<div class="empty">ჯერ არცერთი ზმნა — „ზმნები დროებში“ დააჭირე ☆-ს.</div>`;
+}
+wordClicks($("#favWords"),renderFavs);
+verbListClicks($("#favVerbs"),renderFavs);
+$("#favPractice").onclick=()=>{cCat="fav";game="cards";document.querySelectorAll("#gameTabs button").forEach(x=>x.classList.toggle("on",x.dataset.g==="cards"));startGame();go("giochi")};
+$("#favQuiz").onclick=()=>{tCat="fav";tMode="vocab";document.querySelectorAll("#testTabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="vocab"));startTest();go("test")};
+
+// ---------- HOME extras ----------
+function updateHome(){const n=favs.size+favV.size+favP.size;$("#favCountHome").textContent=n?`შენახულია: ${favs.size} სიტყვა · ${favV.size} ზმნა · ${favP.size} ფრაზა`:"შენ მიერ შენახული სიტყვები და ზმნები";}
+(function(){const P=ALL.filter(w=>w.e);const d=new Date();const w=P[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%P.length];
+ $("#wod").innerHTML=`<span class="em">${w.e}</span><div><small>☀️ დღის სიტყვა · Parola del giorno</small><div class="w it">${esc(w.it)}</div><div>${esc(w.ka)}</div></div><button class="ib" data-say="${esc(w.it)}" style="font-size:24px">🔊</button><button class="ib fav${favs.has(w.it)?" on":""}" data-fav="${esc(w.it)}" style="font-size:24px">${favs.has(w.it)?"★":"☆"}</button>`;
+ wordClicks($("#wod"),()=>{const b=$("#wod [data-fav]");b.textContent=favs.has(w.it)?"★":"☆";b.classList.toggle("on",favs.has(w.it));updateHome()});})();
+
+// ---------- PHRASES ----------
+const PHG={sal:["👋","მისალმება და ზრდილობა"],pre:["🙋","გაცნობა"],com:["🆘","გაგება და კომუნიკაცია"],dir:["🧭","გზა და ორიენტაცია"],tra:["🚆","ტრანსპორტი"],alb:["🏨","სასტუმრო"],ris:["🍽️","რესტორანი და კაფე"],sho:["🛍️","მაღაზია"],sal2:["🏥","ჯანმრთელობა და გადაუდებელი"],tem:["⏰","დრო და ამინდი"],emo:["😊","გრძნობები და საუბარი"]};
+const PHD=`sal|Buongiorno!|დილა მშვიდობისა!
+sal|Buonasera!|საღამო მშვიდობისა!
+sal|Buonanotte!|ღამე მშვიდობისა!
+sal|Ciao, come stai?|გამარჯობა, როგორ ხარ?
+sal|Come sta?|როგორ ბრძანდებით? (თავაზიანი)
+sal|Sto bene, grazie. E tu?|კარგად ვარ, მადლობა. შენ?
+sal|Così così.|ასე-ისე.
+sal|Arrivederci!|ნახვამდის!
+sal|A presto!|მალე გნახავთ!
+sal|A domani!|ხვალამდე!
+sal|Grazie mille!|დიდი მადლობა!
+sal|Prego.|არაფრის.
+sal|Per favore.|გთხოვთ.
+sal|Mi scusi.|უკაცრავად.
+sal|Scusa, mi dispiace.|ბოდიში, ვწუხვარ.
+sal|Buon appetito!|ბარაქალლა! (მადლიანად!)
+sal|Buon viaggio!|ბედნიერი მგზავრობა!
+sal|Auguri!|გილოცავთ!
+sal|Salute! / Cin cin!|გაგიმარჯოს!
+pre|Mi chiamo Maria.|მე მარიამი მქვია.
+pre|Come ti chiami?|შენ რა გქვია?
+pre|Piacere di conoscerti.|სასიამოვნოა შენი გაცნობა.
+pre|Sono georgiana.|ქართველი ვარ (ქალი).
+pre|Vengo dalla Georgia.|საქართველოდან ვარ.
+pre|Di dove sei?|საიდან ხარ?
+pre|Abito a Tbilisi.|თბილისში ვცხოვრობ.
+pre|Ho venticinque anni.|ოცდახუთი წლის ვარ.
+pre|Quanti anni hai?|რამდენი წლის ხარ?
+pre|Che lavoro fai?|რას საქმიანობ?
+pre|Lavoro in un ufficio.|ოფისში ვმუშაობ.
+pre|Sono studente.|სტუდენტი ვარ.
+pre|Parli inglese?|ინგლისურად ლაპარაკობ?
+pre|Sto imparando l'italiano.|იტალიურს ვსწავლობ.
+com|Non capisco.|არ მესმის.
+com|Ho capito.|გავიგე.
+com|Può ripetere, per favore?|გაიმეორებთ, გთხოვთ?
+com|Più lentamente, per favore.|უფრო ნელა, გთხოვთ.
+com|Parla inglese?|ინგლისურად ლაპარაკობთ?
+com|Come si dice … in italiano?|როგორ იტყვიან … იტალიურად?
+com|Che cosa significa?|რას ნიშნავს?
+com|Come si scrive?|როგორ იწერება?
+com|Parlo un po' di italiano.|ცოტა იტალიურად ვლაპარაკობ.
+com|Può scriverlo?|შეგიძლიათ დაწეროთ?
+com|Non lo so.|არ ვიცი.
+com|Aiuto!|მიშველეთ!
+com|Può aiutarmi?|დამეხმარებით?
+com|Un momento, per favore.|ერთი წუთით, გთხოვთ.
+com|Come?|როგორ? (ვერ გავიგონე)
+dir|Dov'è la stazione?|სად არის სადგური?
+dir|Dov'è il bagno?|სად არის ტუალეტი?
+dir|Come arrivo al centro?|როგორ მივიდე ცენტრში?
+dir|È lontano?|შორსაა?
+dir|È vicino?|ახლოსაა?
+dir|Vada sempre dritto.|პირდაპირ იარეთ.
+dir|Giri a destra.|მარჯვნივ შეუხვიეთ.
+dir|Giri a sinistra.|მარცხნივ შეუხვიეთ.
+dir|Sono perso.|დავიკარგე.
+dir|Può indicarmi sulla mappa?|რუკაზე მაჩვენებთ?
+dir|Quanto ci vuole a piedi?|ფეხით რამდენი დრო სჭირდება?
+dir|Siamo arrivati.|მოვედით.
+tra|Un biglietto per Roma, per favore.|ერთი ბილეთი რომამდე, გთხოვთ.
+tra|A che ora parte il treno?|რომელ საათზე გადის მატარებელი?
+tra|Da quale binario parte?|რომელი ბაქნიდან გადის?
+tra|Questo autobus va in centro?|ეს ავტობუსი ცენტრში მიდის?
+tra|Dove devo scendere?|სად უნდა ჩავიდე?
+tra|Quanto costa il biglietto?|რა ღირს ბილეთი?
+tra|Il treno è in ritardo.|მატარებელი აგვიანებს.
+tra|Ho perso il volo.|რეისს დავაგვიანე.
+tra|Vorrei un taxi.|ტაქსი მინდა.
+tra|Mi porti in aeroporto.|აეროპორტში მიმიყვანეთ.
+tra|Il passaporto, per favore.|პასპორტი, გთხოვთ.
+tra|Dov'è la fermata?|სად არის გაჩერება?
+alb|Ho una prenotazione.|ჯავშანი მაქვს.
+alb|Vorrei una camera singola.|ერთადგილიანი ოთახი მინდა.
+alb|Vorrei una camera doppia.|ორადგილიანი ოთახი მინდა.
+alb|Quanto costa a notte?|ღამეში რა ღირს?
+alb|La colazione è inclusa?|საუზმე შედის?
+alb|A che ora è il check-out?|რომელ საათზე უნდა დავტოვო ოთახი?
+alb|Dov'è la mia camera?|სად არის ჩემი ოთახი?
+alb|C'è il wifi?|არის ვაიფაი?
+alb|Qual è la password?|რა არის პაროლი?
+alb|Non funziona l'aria condizionata.|კონდიციონერი არ მუშაობს.
+alb|Può svegliarmi alle sette?|შვიდზე გამაღვიძებთ?
+alb|Posso lasciare le valigie?|ჩემოდნები შემიძლია დავტოვო?
+ris|Un tavolo per due, per favore.|მაგიდა ორისთვის, გთხოვთ.
+ris|Il menù, per favore.|მენიუ, გთხოვთ.
+ris|Che cosa consiglia?|რას გვირჩევთ?
+ris|Vorrei ordinare.|შეკვეთა მინდა.
+ris|Prendo una pizza margherita.|მარგარიტა პიცას ავიღებ.
+ris|Un caffè, per favore.|ერთი ყავა, გთხოვთ.
+ris|Un bicchiere d'acqua, per favore.|ერთი ჭიქა წყალი, გთხოვთ.
+ris|Sono vegetariana.|მე ვეგეტარიანელი ვარ.
+ris|Sono allergico alle noci.|თხილეულზე ალერგია მაქვს.
+ris|Era delizioso!|გემრიელი იყო!
+ris|Il conto, per favore.|ანგარიში, გთხოვთ.
+ris|Si può pagare con la carta?|ბარათით შეიძლება გადახდა?
+ris|Tenga il resto.|ხურდა თქვენთვის.
+sho|Quanto costa?|რა ღირს?
+sho|È troppo caro.|ძალიან ძვირია.
+sho|Posso provarlo?|შეიძლება მოვიზომო?
+sho|Che taglia è?|რა ზომაა?
+sho|Ha una taglia più grande?|უფრო დიდი ზომა გაქვთ?
+sho|Lo prendo.|ამას ავიღებ.
+sho|Sto solo guardando, grazie.|უბრალოდ ვათვალიერებ, მადლობა.
+sho|Accettate carte di credito?|საკრედიტო ბარათებს იღებთ?
+sho|Posso avere lo scontrino?|ჩეკი შეიძლება?
+sho|A che ora chiude il negozio?|რომელ საათზე იკეტება მაღაზია?
+sho|Dov'è il supermercato?|სად არის სუპერმარკეტი?
+sho|Un chilo di pomodori, per favore.|ერთი კილო პომიდორი, გთხოვთ.
+sal2|Non mi sento bene.|ცუდად ვარ.
+sal2|Ho mal di testa.|თავი მტკივა.
+sal2|Ho mal di stomaco.|მუცელი მტკივა.
+sal2|Ho la febbre.|სიცხე მაქვს.
+sal2|Ho bisogno di un medico.|ექიმი მჭირდება.
+sal2|Dov'è la farmacia?|სად არის აფთიაქი?
+sal2|Chiami un'ambulanza!|სასწრაფო გამოიძახეთ!
+sal2|Mi fa male qui.|აქ მტკივა.
+sal2|Sono allergico.|ალერგია მაქვს.
+sal2|Chiami la polizia!|პოლიცია გამოიძახეთ!
+sal2|Ho perso il portafoglio.|საფულე დავკარგე.
+sal2|Mi hanno rubato la borsa.|ჩანთა მომპარეს.
+tem|Che ora è?|რომელი საათია?
+tem|Sono le tre e mezza.|სამ საათსა და ნახევარია.
+tem|A che ora?|რომელ საათზე?
+tem|Che giorno è oggi?|რა დღეა დღეს?
+tem|Oggi è lunedì.|დღეს ორშაბათია.
+tem|Che tempo fa?|როგორი ამინდია?
+tem|Fa molto caldo oggi.|დღეს ძალიან ცხელა.
+tem|Oggi piove.|დღეს წვიმს.
+tem|Domani fa bel tempo.|ხვალ კარგი ამინდია.
+tem|Sono in ritardo.|ვაგვიანებ.
+tem|Sono in anticipo.|ადრე ვარ.
+tem|Ci vediamo domani.|ხვალ ვნახავთ ერთმანეთს.
+emo|Mi piace molto.|ძალიან მომწონს.
+emo|Non mi piace.|არ მომწონს.
+emo|Sono contento.|ბედნიერი ვარ.
+emo|Sono stanca.|დაღლილი ვარ (ქალი).
+emo|Ho fame.|მშია.
+emo|Ho sete.|მწყურია.
+emo|Hai ragione.|მართალი ხარ.
+emo|Sono d'accordo.|ვეთანხმები.
+emo|Non fa niente.|არაუშავს.
+emo|Che bello!|რა მშვენიერია!
+emo|Che peccato!|რა სამწუხაროა!
+emo|Ti voglio bene.|მიყვარხარ (მეგობრულად/ოჯახურად).
+emo|Ti amo.|მიყვარხარ (რომანტიკულად).
+emo|Non ti preoccupare.|ნუ ინერვიულებ.
+emo|Congratulazioni!|გილოცავ წარმატებას!
+com|Può parlare più piano?|შეგიძლიათ უფრო ჩუმად ილაპარაკოთ?
+sal|Buona giornata!|კარგ დღეს გისურვებთ!`;
+const PH=PHD.split("\n").map(l=>{const [g,it,ka]=l.split("|");return{g,it,ka}});
+let favP=new Set(store.get("is-favp",[]));let pCat="all";
+const phCard=p=>`<div class="card word"><div class="t"><div class="i it" style="font-size:17px">${esc(p.it)}</div><div class="k">${esc(p.ka)}</div></div><button class="ib" data-say="${esc(p.it)}">🔊</button><button class="ib fav${favP.has(p.it)?" on":""}" data-fp="${esc(p.it)}">${favP.has(p.it)?"★":"☆"}</button></div>`;
+function phClicks(el,after){el.onclick=e=>{const s=e.target.closest("[data-say]");if(s)return speak(s.dataset.say);const f=e.target.closest("[data-fp]");if(f){const k=f.dataset.fp;favP.has(k)?favP.delete(k):favP.add(k);store.set("is-favp",[...favP]);after()}}}
+function renderPhrases(){
+ const items=[["all","🌍 ყველა"],["fav","⭐ რჩეული"],...Object.entries(PHG).map(([k,v])=>[k,v[0]+" "+v[1]])];
+ $("#pChips").innerHTML=items.map(([k,n])=>`<button class="chip${k===pCat?" on":""}" data-p="${k}">${n}</button>`).join("");
+ const q=$("#pq").value.trim().toLowerCase();
+ const list=PH.filter(p=>(pCat==="all"||(pCat==="fav"?favP.has(p.it):p.g===pCat))&&(!q||p.it.toLowerCase().includes(q)||p.ka.includes(q)));
+ $("#pCount").textContent=`${list.length} ფრაზა (სულ ${PH.length})`;
+ let h="";if(pCat==="all"&&!q){Object.keys(PHG).forEach(k=>{const l=list.filter(p=>p.g===k);if(l.length)h+=`<h3 class="phg">${PHG[k][0]} ${PHG[k][1]}</h3><div class="grid ph">${l.map(phCard).join("")}</div>`})}
+ else h=list.length?`<div class="grid ph">${list.map(phCard).join("")}</div>`:`<div class="empty">${pCat==="fav"?"რჩეული ფრაზები ჯერ არ გაქვს — დააჭირე ☆-ს.":"ვერაფერი მოიძებნა."}</div>`;
+ $("#phList").innerHTML=h}
+$("#pChips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;pCat=b.dataset.p;renderPhrases()};
+$("#pq").oninput=renderPhrases;
+phClicks($("#phList"),renderPhrases);
+phClicks($("#favPhrases"),()=>renderFavs());
+$("#phTest").onclick=()=>{tMode="phr";document.querySelectorAll("#testTabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="phr"));startTest();go("test")};
+function runPhrTest(){
+ const qs=shuffle(PH).slice(0,10).map(p=>({type:"ph",p,opts:shuffle([p,...shuffle(PH.filter(x=>x.it!==p.it)).slice(0,3)])}));
+ runQuiz(qs,"phr",false)}
+
+// ---------- PROGRESS ----------
+const COLORS=["#1f7a4d","#c0392b","#d9a400","#3b82c4","#8a5a9e","#2a8c8c"];
+function bars(el,rows,unit){el.innerHTML=rows.map((r,i)=>`<div class="bar"><span>${r[0]}</span><span class="tr"><i style="width:${Math.min(100,r[1])}%;background:${COLORS[i%COLORS.length]}"></i></span><span class="v">${r[2]??r[1]+unit}</span></div>`).join("")}
+function renderProgress(){
+ const n={pics:"🖼️ სურათები",match:"🔗 დაკავშირება",fill:"✏️ ჩასმა",cards:"🃏 ბარათები",vocab:"📚 ლექსიკის ტესტი",verbs:"⏳ ზმნები",phr:"💬 ფრაზები",exam:"🎓 გამოცდა"};
+ const pct=k=>stats[k].t?Math.round(stats[k].c/stats[k].t*100):0;
+ bars($("#progChart"),Object.keys(n).map(k=>[n[k],pct(k)]),"%");
+ bars($("#learnChart"),CATS.map(c=>{const l=c.list.filter(w=>learned.has(w.it)).length;return[c.icon+" "+c.name,l/c.list.length*100,`${l}/${c.list.length}`]}));
+ const tc=Object.values(stats).reduce((a,s)=>a+s.c,0),tt=Object.values(stats).reduce((a,s)=>a+s.t,0);
+ $("#kLearned").textContent=learned.size;$("#kAcc").textContent=(tt?Math.round(tc/tt*100):0)+"%";$("#kBest").textContent=stats.exam.best===null?"–":stats.exam.best+"%";
+}
+$("#resetStats").onclick=()=>{stats=blank();learned=new Set();store.set("is-stats",stats);store.set("is-learned",[]);renderProgress()};
+
+// ---------- NUMBERS ----------
+$("#nums").innerHTML=[["zero",0],["uno",1],["due",2],["tre",3],["quattro",4],["cinque",5],["sei",6],["sette",7],["otto",8],["nove",9],["dieci",10],["undici",11],["dodici",12],["tredici",13],["quindici",15],["venti",20],["trenta",30],["quaranta",40],["cinquanta",50],["cento",100],["mille","1000"],["un milione","1 000 000"]].map(([a,b])=>`<div><b class="it">${a}</b> — ${b}</div>`).join("");
+
+startGame();startTest();route();
+</script>
+</body>
+</html>
