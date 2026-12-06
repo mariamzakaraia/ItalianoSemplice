@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>ItalianoSemplice</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@600;700&family=Fraunces:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
 <style>
@@ -25,7 +26,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <!-- ===== HOME ===== -->
 <style>
-.hero{text-align:center;padding:34px 0 18px}
+.hero{text-align:center;padding:14px 0 18px}
+.authbar{display:flex;justify-content:flex-end;margin-bottom:14px}
+.authbar button{border:2px solid var(--butter);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.authbar .me{background:var(--butter-s)}
 .title{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
 .title h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:30px;letter-spacing:.2px}
 .title h1 b{color:var(--green);font-weight:600}.title h1 span{color:var(--red)}
@@ -52,6 +56,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section id="home" class="view">
   <div class="wrap">
     <div class="hero">
+      <div id="authBar" class="authbar" hidden></div>
       <div class="title">
         <h1><b>Italiano</b><span>Semplice</span></h1>
         <div class="flags" aria-label="იტალიისა და საქართველოს დროშები">
@@ -107,6 +112,7 @@ main{padding:18px 0 60px}
   </div>
 </div></div>
 
+<div class="sheet" id="authSheet"><div class="box auth" id="authBox"></div></div>
 <main class="wrap pg" id="main">
 
 <!-- ===== DICTIONARY ===== -->
@@ -349,6 +355,18 @@ details.gr .body{padding:0 16px 16px}
   <details class="card gr"><summary>რიცხვები</summary><div class="body"><div class="two" id="nums"></div></div></details>
 </section>
 
+<!-- ===== AUTH ===== -->
+<style>
+.auth label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.auth input{width:100%;padding:12px 14px;border:3px solid var(--butter);border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+.auth .msg{min-height:22px;margin:10px 0;font-size:14px;font-weight:600}
+.auth .msg.err{color:var(--red)}.auth .msg.ok{color:var(--green)}
+.auth .btn{width:100%;margin-top:6px}
+.auth .lnk{background:none;border:0;color:#2f6fb0;text-decoration:underline;padding:6px;font-size:14px}
+.auth .sw{text-align:center;margin-top:10px;font-size:14px}
+.sbanner{padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--butter-s)}
+</style>
+
 <!-- ===== PHRASES ===== -->
 <style>
 .grid.ph{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
@@ -468,7 +486,8 @@ details.gr .body{padding:0 16px 16px}
 </style>
 <section id="progresso" class="view">
   <h2>პროგრესის მაჩვენებელი</h2>
-  <p class="lead">შედეგები ინახება ამ ბრაუზერში.</p>
+  <p class="lead">შედეგები ინახება ამ ბრაუზერში. შესული მომხმარებლის მონაცემები ყველა მოწყობილობაზე სინქრონიზდება.</p>
+  <div class="card sbanner" id="saveBanner" hidden><span>☁️ შედი ანგარიშში, რომ პროგრესი და რჩეულები არ დაგეკარგოს.</span><button class="btn" onclick="openAuth('signup')">რეგისტრაცია</button></div>
   <div class="kpis"><div class="card kpi"><b id="kLearned">0</b><span>ნასწავლი სიტყვა</span></div><div class="card kpi"><b id="kAcc">0%</b><span>საშუალო სიზუსტე</span></div><div class="card kpi"><b id="kBest">–</b><span>საუკეთესო გამოცდა</span></div></div>
   <div class="panels">
     <div class="card panel"><h3>სიზუსტე თამაშებსა და ტესტებში</h3><div class="bars" id="progChart"></div></div>
@@ -1534,6 +1553,80 @@ function renderProgress(){
  $("#kLearned").textContent=learned.size;$("#kAcc").textContent=(tt?Math.round(tc/tt*100):0)+"%";$("#kBest").textContent=stats.exam.best===null?"–":stats.exam.best+"%";
 }
 $("#resetStats").onclick=()=>{stats=blank();learned=new Set();store.set("is-stats",stats);store.set("is-learned",[]);renderProgress()};
+
+// ---------- AUTH + CLOUD SYNC (Supabase) ----------
+// ჩასვი შენი Supabase მონაცემები (Project Settings → API). anon key საჯარო გასაღებია, მისი ჩასმა უსაფრთხოა.
+const SB_URL="https://mzgianadnoveusisuxcm.supabase.co";
+const SB_KEY="sb_publishable_ia4OI36-CbrSjX9-Zag1nw_uiOJsmrU";
+let sb=null,authUser=null,pushT=null;
+try{if(SB_URL&&SB_KEY&&window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){console.warn(e)}
+const _rawSet=store.set;
+store.set=(k,v)=>{_rawSet(k,v);if(authUser&&/^is-/.test(k)&&!store._silent)queuePush()};
+const snapshot=()=>({fav:[...favs],favv:[...favV],favp:[...favP],learned:[...learned],stats});
+function queuePush(){clearTimeout(pushT);pushT=setTimeout(pushNow,1500)}
+async function pushNow(){if(!sb||!authUser)return;try{await sb.from("user_data").upsert({user_id:authUser.id,data:snapshot(),updated_at:new Date().toISOString()})}catch(e){console.warn(e)}}
+function mergeRemote(d){if(!d)return;
+ const U=(a,b)=>new Set([...(a||[]),...(b||[])]);
+ favs=U([...favs],d.fav);favV=U([...favV],d.favv);favP=U([...favP],d.favp);learned=U([...learned],d.learned);
+ const rs=d.stats||{};Object.keys(stats).forEach(k=>{const a=stats[k],b=rs[k];if(!b)return;if((b.t||0)>a.t){a.c=b.c;a.t=b.t}if(k==="exam"&&b.best!=null&&(a.best==null||b.best>a.best))a.best=b.best});
+ store._silent=true;store.set("is-fav",[...favs]);store.set("is-favv",[...favV]);store.set("is-favp",[...favP]);store.set("is-learned",[...learned]);store.set("is-stats",stats);store._silent=false}
+async function pullAndSync(){if(!sb||!authUser)return;
+ try{const {data}=await sb.from("user_data").select("data").eq("user_id",authUser.id).maybeSingle();if(data)mergeRemote(data.data);await pushNow();route()}catch(e){console.warn(e)}}
+const uName=u=>(u&&u.user_metadata&&u.user_metadata.name)||(u&&u.email?u.email.split("@")[0]:"");
+function renderAuthBar(){const bar=$("#authBar");if(!sb){bar.hidden=true;return}bar.hidden=false;
+ bar.innerHTML=authUser?`<button class="me" id="meBtn">👤 ${esc(uName(authUser))}</button>`:`<button id="inBtn">🔑 შესვლა / რეგისტრაცია</button>`;
+ $("#saveBanner").hidden=!sb||!!authUser;
+ const b=$("#meBtn")||$("#inBtn");b.onclick=()=>authUser?openAccount():openAuth("login")}
+const AERR={"Invalid login credentials":"ელფოსტა ან პაროლი არასწორია.","User already registered":"ეს ელფოსტა უკვე რეგისტრირებულია — სცადე შესვლა.","Email not confirmed":"ჯერ დაადასტურე ელფოსტა (გამოგზავნილი წერილით).","Unable to validate email address: invalid format":"ელფოსტის ფორმატი არასწორია."};
+const aerr=m=>AERR[m]||(/at least 6/.test(m)?"პაროლი მინიმუმ 6 სიმბოლო უნდა იყოს.":/rate limit|too many/i.test(m)?"ძალიან ბევრი მცდელობა. სცადე რამდენიმე წუთში.":"შეცდომა: "+m);
+function closeAuth(){$("#authSheet").classList.remove("on")}
+$("#authSheet").onclick=e=>{if(e.target.id==="authSheet")closeAuth()};
+function openAuth(mode){
+ const M={login:["შესვლა","შესვლა"],signup:["რეგისტრაცია","რეგისტრაცია"],forgot:["პაროლის აღდგენა","გამოაგზავნე ბმული"],newpass:["ახალი პაროლი","შენახვა"]}[mode];
+ $("#authBox").innerHTML=`<div class="shead"><h3 style="font-family:'Noto Serif Georgian',serif;font-size:22px">${M[0]}</h3><button class="x" id="aX" aria-label="დახურვა">✕</button></div>
+  <form id="aForm" novalidate>
+  ${mode==="signup"?`<label for="aName">სახელი</label><input id="aName" autocomplete="name" placeholder="მაგ. მარიამი">`:""}
+  ${mode!=="newpass"?`<label for="aMail">ელფოსტა</label><input id="aMail" type="email" autocomplete="email" placeholder="name@mail.com">`:""}
+  ${mode!=="forgot"?`<label for="aPass">${mode==="newpass"?"ახალი პაროლი":"პაროლი"} (მინ. 6 სიმბოლო)</label><input id="aPass" type="password" autocomplete="${mode==="login"?"current-password":"new-password"}">`:""}
+  <div class="msg" id="aMsg" role="status"></div>
+  <button class="btn" type="submit" id="aGo">${M[1]}</button></form>
+  <div class="sw">${mode==="login"?`<button class="lnk" data-m="forgot">დაგავიწყდა პაროლი?</button><br>ანგარიში არ გაქვს? <button class="lnk" data-m="signup">რეგისტრაცია</button>`:mode==="signup"?`უკვე გაქვს ანგარიში? <button class="lnk" data-m="login">შესვლა</button>`:mode==="forgot"?`<button class="lnk" data-m="login">← უკან შესვლაზე</button>`:""}</div>`;
+ $("#authSheet").classList.add("on");
+ $("#aX").onclick=closeAuth;
+ $("#authBox").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>openAuth(b.dataset.m));
+ const msg=(t,c)=>{$("#aMsg").textContent=t;$("#aMsg").className="msg "+(c||"")};
+ $("#aForm").onsubmit=async e=>{e.preventDefault();if(!sb)return;
+  const mail=$("#aMail")?$("#aMail").value.trim():"",pass=$("#aPass")?$("#aPass").value:"",name=$("#aName")?$("#aName").value.trim():"";
+  if(mode!=="newpass"&&!/^\S+@\S+\.\S+$/.test(mail))return msg("ჩაწერე სწორი ელფოსტა.","err");
+  if(mode!=="forgot"&&pass.length<6)return msg("პაროლი მინიმუმ 6 სიმბოლო უნდა იყოს.","err");
+  if(mode==="signup"&&!name)return msg("ჩაწერე სახელი.","err");
+  $("#aGo").disabled=true;msg("…");
+  try{let res;const back=location.origin+location.pathname;
+   if(mode==="login")res=await sb.auth.signInWithPassword({email:mail,password:pass});
+   else if(mode==="signup")res=await sb.auth.signUp({email:mail,password:pass,options:{data:{name},emailRedirectTo:back}});
+   else if(mode==="forgot")res=await sb.auth.resetPasswordForEmail(mail,{redirectTo:back});
+   else res=await sb.auth.updateUser({password:pass});
+   if(res.error){msg(aerr(res.error.message),"err");$("#aGo").disabled=false;return}
+   if(mode==="signup"&&!res.data.session){msg("✓ გამოგიგზავნეთ წერილი. დაადასტურე ელფოსტა და მერე შედი.","ok");$("#aGo").disabled=false;return}
+   if(mode==="forgot"){msg("✓ პაროლის აღდგენის ბმული გამოგზავნილია ელფოსტაზე.","ok");$("#aGo").disabled=false;return}
+   if(mode==="newpass"){msg("✓ პაროლი შეიცვალა.","ok");setTimeout(closeAuth,1200);return}
+   closeAuth();
+  }catch(err){msg("კავშირის შეცდომა. სცადე ხელახლა.","err");$("#aGo").disabled=false}};
+}
+function openAccount(){
+ $("#authBox").innerHTML=`<div class="shead"><h3 style="font-family:'Noto Serif Georgian',serif;font-size:22px">👤 ${esc(uName(authUser))}</h3><button class="x" id="aX">✕</button></div>
+  <p class="lead" style="margin:0 0 10px">${esc(authUser.email||"")}</p>
+  <p style="font-size:14px">☁️ რჩეულები და პროგრესი ავტომატურად ინახება შენს ანგარიშში.</p>
+  <button class="btn" id="aOut">გასვლა</button>`;
+ $("#authSheet").classList.add("on");$("#aX").onclick=closeAuth;
+ $("#aOut").onclick=async()=>{await pushNow();await sb.auth.signOut();closeAuth()};
+}
+if(sb){
+ sb.auth.onAuthStateChange((ev,session)=>{authUser=session?session.user:null;renderAuthBar();
+  if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")pullAndSync();
+  if(ev==="PASSWORD_RECOVERY")openAuth("newpass")});
+}
+renderAuthBar();
 
 // ---------- NUMBERS ----------
 $("#nums").innerHTML=[["zero",0],["uno",1],["due",2],["tre",3],["quattro",4],["cinque",5],["sei",6],["sette",7],["otto",8],["nove",9],["dieci",10],["undici",11],["dodici",12],["tredici",13],["quindici",15],["venti",20],["trenta",30],["quaranta",40],["cinquanta",50],["cento",100],["mille","1000"],["un milione","1 000 000"]].map(([a,b])=>`<div><b class="it">${a}</b> — ${b}</div>`).join("");
