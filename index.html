@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fefaee">
+<script>try{if(localStorage.getItem("is-theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");document.querySelector('meta[name="theme-color"]').setAttribute("content","#0f1b33")}}catch(e){}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Italiano">
@@ -581,6 +582,33 @@ body{background:var(--bg);font-family:"Noto Sans Georgian",Inter,system-ui,sans-
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#2b2a24;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:86vw;text-align:center;opacity:0;pointer-events:none;transition:.25s;z-index:99}#toast.on{opacity:.95;transform:translate(-50%,0)}
 </style>
 
+<style id="dark">
+#themeBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:8;width:38px;height:38px;border-radius:50%;border:1.5px solid #e2d6b0;background:#fffff8;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.authbar{top:16px!important}
+.topbar .wrap{padding-right:56px}
+html[data-theme=dark]{color-scheme:dark;--bg:#0f1b33;--bg2:#16264a;--card:#1a2c52;--ink:#e8eefc;--mute:#9fb0d0;--line:#2b3f6b;--butter:#2b3f6b;--butter-s:#1d3059;--green:#6fd19a;--green-s:#173a33;--red:#ff8a7a;--red-s:#472431}
+html[data-theme=dark] body,html[data-theme=dark] #home{background:#0f1b33;color:#e8eefc}
+html[data-theme=dark] #themeBtn{background:#1a2c52;border-color:#35508a}
+html[data-theme=dark] .card,html[data-theme=dark] .tile-h{background:#1a2c52;border-color:#2f4778;box-shadow:0 2px 10px rgba(0,0,0,.25);color:#e8eefc}
+html[data-theme=dark] .tile-h h3,html[data-theme=dark] .wod .w{color:#fff}
+html[data-theme=dark] .tile-h small,html[data-theme=dark] .wod small,html[data-theme=dark] .sub{color:#9fb0d0}
+html[data-theme=dark] .tile-h .itn,html[data-theme=dark] .itn{color:#8ea3cc}
+html[data-theme=dark] .wod{background:#21355f;border-color:#3a548a;box-shadow:0 3px 14px rgba(0,0,0,.3)}
+html[data-theme=dark] .bubble2{background:#21355f;border-color:#3a548a;color:#e8eefc}
+html[data-theme=dark] .bubble2::before{background:#21355f;border-color:#3a548a}
+html[data-theme=dark] .title h1 b,html[data-theme=dark] .mini b{color:#8fe0b0}
+html[data-theme=dark] .title h1 span,html[data-theme=dark] .mini span{color:#f2b544}
+html[data-theme=dark] .topbar{background:#0f1b33;border-bottom-color:#2f4778}
+html[data-theme=dark] .foot{border-top-color:#2f4778;color:#8ea3cc}
+html[data-theme=dark] .chip,html[data-theme=dark] .subtabs button,html[data-theme=dark] .back,html[data-theme=dark] .authbar button,html[data-theme=dark] .ib{background:#1a2c52;color:#e8eefc;border-color:#35508a}
+html[data-theme=dark] .chip.on,html[data-theme=dark] .subtabs button.on{background:#2a6b45;color:#fff;border-color:#2a6b45}
+html[data-theme=dark] .tile,html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea,html[data-theme=dark] .gbar select{background:#16264a;color:#e8eefc;border-color:#35508a}
+html[data-theme=dark] .sheet .box{background:#0f1b33;border-color:#2f4778}
+html[data-theme=dark] .sub,html[data-theme=dark] .mute{color:#9fb0d0}
+html[data-theme=dark] .deco,html[data-theme=dark] .mascot2,html[data-theme=dark] .flagsimg{filter:brightness(.92)}
+html[data-theme=dark] #toast{background:#e8eefc;color:#0f1b33}
+</style>
+<button id="themeBtn" type="button" aria-label="დღე/ღამე">🌙</button>
 <script>
 // ---------- DATA: [italian, georgian, gender] ----------
 const CATS=[
@@ -730,7 +758,22 @@ let VOICES=[],ttsWarned=false;
 function loadVoices(){try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}}
 try{loadVoices();speechSynthesis.addEventListener("voiceschanged",loadVoices)}catch(e){}
 function toast(msg){let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t)}t.textContent=msg;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),3800)}
+// iOS: a silent <audio> switches the audio session to "playback", so speech is audible even with the ringer switch on silent
+let audioUnlocked=false;
+function unlockAudio(){
+ if(audioUnlocked)return;audioUnlocked=true;
+ try{
+  const n=8000,b=new Uint8Array(44+n),d=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
+  w(0,"RIFF");d.setUint32(4,36+n,true);w(8,"WAVEfmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,"data");d.setUint32(40,n,true);b.fill(128,44);
+  let bin="";for(let i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);
+  const a=new Audio("data:audio/wav;base64,"+btoa(bin));a.loop=true;a.volume=.01;a.setAttribute("playsinline","");
+  const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{audioUnlocked=false});
+  window._silent=a;
+ }catch(e){audioUnlocked=false}
+}
+["touchstart","click"].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
 function speak(t){
+ unlockAudio();
  try{
   if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){toast("ამ ბრაუზერში ხმა არ მუშაობს");return}
   const ss=speechSynthesis;loadVoices();
@@ -1980,6 +2023,15 @@ applyGrammarLocks();$("#premTile").hidden=premium||!PREMIUM_ON;
 $("#nums").innerHTML=[["zero",0],["uno",1],["due",2],["tre",3],["quattro",4],["cinque",5],["sei",6],["sette",7],["otto",8],["nove",9],["dieci",10],["undici",11],["dodici",12],["tredici",13],["quindici",15],["venti",20],["trenta",30],["quaranta",40],["cinquanta",50],["cento",100],["mille","1000"],["un milione","1 000 000"]].map(([a,b])=>`<div><b class="it">${a}</b> — ${b}</div>`).join("");
 
 startGame();startTest();route();
+
+// ---------- THEME ----------
+(function(){
+ const b=document.getElementById("themeBtn"),m=document.querySelector('meta[name="theme-color"]');
+ const dark=()=>document.documentElement.getAttribute("data-theme")==="dark";
+ const paint=()=>{b.textContent=dark()?"☀️":"🌙";if(m)m.setAttribute("content",dark()?"#0f1b33":"#fefaee")};
+ b.addEventListener("click",()=>{if(dark())document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme","dark");try{localStorage.setItem("is-theme",dark()?"dark":"light")}catch(e){}paint()});
+ paint();
+})();
 </script>
 </body>
 </html>
